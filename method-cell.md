@@ -71,4 +71,5 @@ Preenche uma informação na célula
 ![image](https://user-images.githubusercontent.com/5121888/83445190-eb323180-a422-11ea-8cd7-97a590b5d6f5.png)
 
 ### Obs
-https://www.guiadoexcel.com.br/traducao-das-formulas-excel-ingles-portugues/
+* As linhas e colunas devem ser informadas sempre de forma sequencial crescente.
+* https://www.guiadoexcel.com.br/traducao-das-formulas-excel-ingles-portugues/
