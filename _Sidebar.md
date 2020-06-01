@@ -2,3 +2,4 @@
   * [Olá Mundo](https://github.com/saulogm/advpl-excel/wiki/Ol%C3%A1-Mundo)
   * Métodos 
     * [New](https://github.com/saulogm/advpl-excel/wiki/method-new)
+    * [ADDPlan](https://github.com/saulogm/advpl-excel/wiki/method-ADDPlan)
