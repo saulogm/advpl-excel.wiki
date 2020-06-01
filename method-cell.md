@@ -29,16 +29,16 @@ Preenche uma informação na célula
 <tr>
 <td>xValor </td>
 <td>indefinido</td>
-<td>Conteúdo da planilha</td>
+<td>Conteúdo para ser preenchido na célula</td>
 <td>X</td>
 <td>(texto,número,data,lógico)</td>
 </tr>
 <tr>
 <td>cFormula</td>
 <td>caractere</td>
-<td>formula do excel no padrão inglês. (O conteúdo ainda deve ser preenchido, com resultado da formula)</td>
+<td>formula do excel no padrão inglês.</td>
 <td>&nbsp;</td>
-<td>&nbsp;</td>
+<td>(O conteúdo ainda deve ser preenchido, com resultado da formula)</td>
 </tr>
 <tr>
 <td>nStyle</td>
