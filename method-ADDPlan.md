@@ -3,10 +3,30 @@
 
 ***
 ### Parâmetros 
-* cNome - Nome da planilha. Opcional
-* cCor - Cor da guia no formato RGB
+<table>
+<tr>
+<td>Parâmetro</td>
+<td>Tipo</td>
+<td>Descrição</td>
+<td>Obrigatório</td>
+<td>Obs</td>
+</tr>
+<tr>
+<td>cNome</td>
+<td>caractere</td>
+<td>Nome da planilha</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>cCor</td>
+<td>caractere</td>
+<td>Cor da guia no formato RGB</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+</table>
 
-***
 ### Retorno
 nId - Id da planilha
 
