@@ -1,17 +1,53 @@
 # Cell
-:Cell(nLinha,nColuna,xValor,cFormula,nStyle)
+:Cell(nLinha,nColuna,xValor,cFormula,nStyle)<br>
 Preenche uma informação na célula
 
 ***
 ### Parâmetros 
-* nLinha - Linha da planilha
-* nColuna - Coluna da planilha
-* xValor - Conteúdo da planilha (texto,número,data,lógico)
-* cFormula - formula do excel no padrão inglês. (O conteúdo ainda deve ser preenchido, com resultado da formula)
-* nStyle - Id do estilo criado pela método :AddStyles 
-***
-### Retorno
-
+<table>
+<tr>
+<td>Parâmetro</td>
+<td>Tipo</td>
+<td>Descrição</td>
+<td>Obrigatório</td>
+<td>Obs</td>
+</tr>
+<tr>
+<td>nLinha</td>
+<td>numérico</td>
+<td>Linha da planilha</td>
+<td>X</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>nColuna</td>
+<td>numérico</td>
+<td>Coluna da planilha</td>
+<td>X</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>xValor </td>
+<td>indefinido</td>
+<td>Conteúdo da planilha</td>
+<td>X</td>
+<td>(texto,número,data,lógico)</td>
+</tr>
+<tr>
+<td>cFormula</td>
+<td>caractere</td>
+<td>formula do excel no padrão inglês. (O conteúdo ainda deve ser preenchido, com resultado da formula)</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>nStyle</td>
+<td>numérico</td>
+<td>Id do estilo criado pela método :AddStyles </td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+</table>
 
 ### Exemplo
 ```advpl
