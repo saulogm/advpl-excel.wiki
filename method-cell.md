@@ -51,24 +51,27 @@ Preenche uma informação na célula
 
 ### Exemplo
 ```advpl
-	Local oExcel 		:= YExcel():new()
-	Local nPosCor		:= oExcel:CorPreenc("FF0000FF")	//Cor de Fundo Azul
-	Local nPosFont		:= oExcel:AddFont(12,"FFFFFFFF","Calibri","2")
-	Local oAlinhamento	:= oExcel:Alinhamento("center","center")
-	Local nPosBorda		:= oExcel:Borda("ALL","FFFF0000","thick")
-	Local nPosStyle		:= oExcel:AddStyles(/*numFmtId*/,nPosFont/*fontId*/,nPosCor/*fillId*/,nPosBorda/*borderId*/,/*xfId*/,{oAlinhamento})
-	oExcel:ADDPlan()
-	oExcel:Cell(1,1,"TESTE EXCEL",,nPosStyle)
-	oExcel:Cell(1,2,Date())
-	oExcel:Cell(1,3,.T.)
-	oExcel:Cell(2,1,1)
-	oExcel:Cell(3,1,2)
-	oExcel:Cell(4,1,3,"SUM(A2:A3)")
-	oExcel:Gravar(GetTempPath(),.T.,.T.)
+Local oExcel 		:= YExcel():new()
+Local nPosCor		:= oExcel:CorPreenc("FF0000FF")	//Cor de Fundo Azul
+Local nPosFont		:= oExcel:AddFont(12,"FFFFFFFF","Calibri","2")
+Local oAlinhamento	:= oExcel:Alinhamento("center","center")
+Local nPosBorda		:= oExcel:Borda("ALL","FFFF0000","thick")
+Local nPosStyle		:= oExcel:AddStyles(/*numFmtId*/,nPosFont/*fontId*/,nPosCor/*fillId*/,nPosBorda/*borderId*/,/*xfId*/,{oAlinhamento})
+Local oDateTime
+oExcel:ADDPlan()
+oExcel:Cell(1,1,"TESTE EXCEL",,nPosStyle)
+oExcel:Cell(1,2,Date())
+oExcel:Cell(1,3,.T.)
+oExcel:Cell(2,1,1)
+oExcel:Cell(3,1,2)
+oExcel:Cell(4,1,3,"SUM(A2:A3)")
+oDateTime	:= oExcel:GetDateTime(date(),time())	//Formatando DateTime
+oExcel:Cell(5,1,oDateTime)
+oExcel:Gravar(GetTempPath(),.T.,.T.)
 ```
 
 ### Imagem
-![image](https://user-images.githubusercontent.com/5121888/83445190-eb323180-a422-11ea-8cd7-97a590b5d6f5.png)
+![image](https://user-images.githubusercontent.com/5121888/83460131-0f4e3c80-a43c-11ea-9578-e68b24a1996b.png)
 
 ### Obs
 * As linhas e colunas devem ser informadas sempre de forma sequencial crescente.
