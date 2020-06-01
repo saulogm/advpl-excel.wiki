@@ -8,3 +8,4 @@
    * [LocRef](https://github.com/saulogm/advpl-excel/wiki/method-LocRef)
  * Métodos Estilos
    * [AddStyles](https://github.com/saulogm/advpl-excel/wiki/method-AddStyles)
+   * [CorPreenc](https://github.com/saulogm/advpl-excel/wiki/method-CorPreenc)
