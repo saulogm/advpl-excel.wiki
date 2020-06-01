@@ -6,3 +6,4 @@
     * [Cell](https://github.com/saulogm/advpl-excel/wiki/method-cell)
     * [Gravar](https://github.com/saulogm/advpl-excel/wiki/method-Gravar)
     * [Ref](https://github.com/saulogm/advpl-excel/wiki/method-Ref)
+    * [LocRef](https://github.com/saulogm/advpl-excel/wiki/method-LocRef)
