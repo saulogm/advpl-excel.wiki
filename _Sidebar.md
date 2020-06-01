@@ -4,3 +4,4 @@
     * [New](https://github.com/saulogm/advpl-excel/wiki/method-new)
     * [ADDPlan](https://github.com/saulogm/advpl-excel/wiki/method-ADDPlan)
     * [Cell](https://github.com/saulogm/advpl-excel/wiki/method-cell)
+    * [Gravar](https://github.com/saulogm/advpl-excel/wiki/method-Gravar)
