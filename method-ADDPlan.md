@@ -8,7 +8,7 @@
 
 ***
 ### Retorno
-self - Objeto instanciado 
+nId - Id da planilha
 
 ### Exemplo
 ```advpl
