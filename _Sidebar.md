@@ -12,3 +12,4 @@
    * [EfeitoPreenc](https://github.com/saulogm/advpl-excel/wiki/method-EfeitoPreenc)
    * [AddFont](https://github.com/saulogm/advpl-excel/wiki/method-AddFont)
    * [Alinhamento](https://github.com/saulogm/advpl-excel/wiki/method-Alinhamento)
+   * [Borda](https://github.com/saulogm/advpl-excel/wiki/method-Borda)
