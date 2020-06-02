@@ -11,3 +11,4 @@
    * [CorPreenc](https://github.com/saulogm/advpl-excel/wiki/method-CorPreenc)
    * [EfeitoPreenc](https://github.com/saulogm/advpl-excel/wiki/method-EfeitoPreenc)
    * [AddFont](https://github.com/saulogm/advpl-excel/wiki/method-AddFont)
+   * [AddFont](https://github.com/saulogm/advpl-excel/wiki/method-Alinhamento)
