@@ -35,6 +35,9 @@ Cria um cor para preenchimento de célula
 </tr>
 </table>
 
+### Retorno
+self - Id da cor de preenchimento
+
 ### Obs
 * Pode ser informado com RGB ou Alfa+RGB, onde FF mais opaco e 00 mais transparente.
 * Tipo de preenchimento:
