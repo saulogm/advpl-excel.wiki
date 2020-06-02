@@ -10,3 +10,4 @@
    * [AddStyles](https://github.com/saulogm/advpl-excel/wiki/method-AddStyles)
    * [CorPreenc](https://github.com/saulogm/advpl-excel/wiki/method-CorPreenc)
    * [EfeitoPreenc](https://github.com/saulogm/advpl-excel/wiki/method-EfeitoPreenc)
+   * [AddFont](https://github.com/saulogm/advpl-excel/wiki/method-AddFont)
