@@ -1,0 +1,85 @@
+# EfeitoPreenc
+:EfeitoPreenc(nAngulo,aCores,cType,nLeft,nRight,nTop,nBottom)<br>
+Cria um efeito de preenchimento para uso no estilo
+
+***
+### Parâmetros 
+<table>
+<tr>
+<td>Parâmetro</td>
+<td>Tipo</td>
+<td>Descrição</td>
+<td>Obrigatório</td>
+<td>Obs</td>
+</tr>
+<tr>
+<td>nAngulo</td>
+<td>numérico</td>
+<td>Angulo para efeito de preenchimento</td>
+<td>&nbsp;</td>
+<td>Padrão de 90°</td>
+</tr>
+<tr>
+<td>aCores</td>
+<td>array</td>
+<td>Cores de preenchimento</td>
+<td>&nbsp;</td>
+<td>Array com com RGB e onde inicia a cor de 0 até 1. Preenchimento: {{CorRGB,nPerc},{"FF0000",0.5}}</td>
+</tr>
+<tr>
+<td>cType</td>
+<td>caractere</td>
+<td>Tipo de efeito (linear ou path)</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>nLeft</td>
+<td>numérico</td>
+<td>para efeito path posição esquerda de 0 até 1</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>nRight</td>
+<td>numérico</td>
+<td>para efeito path posição direita de 0 até 1</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>nTop</td>
+<td>numérico</td>
+<td>para efeito path posição topo de 0 até 1</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+<tr>
+<td>nBottom</td>
+<td>numérico</td>
+<td>para efeito path posição inferior de 0 até 1</td>
+<td>&nbsp;</td>
+<td>&nbsp;</td>
+</tr>
+</table>
+
+### Retorno
+self - Id da cor de preenchimento
+
+### Exemplos
+```advpl
+Local oExcel 	:= YExcel():new()
+Local nIdL		:= oExcel:EfeitoPreenc(90,{{"FFFFFF",0},{"0072C4",1}}) //Efeito linear
+Local nIdC		:= oExcel:EfeitoPreenc(,{{"FFFFFF",0},{"0072C4",1}},"path",0.2,0.8,0.2,0.8) //Efeito do centro
+Local nStyL		:= oExcel:AddStyles(/*numFmtId*/,/*fontId*/,nIdL/*fillId*/,/*borderId*/,/*xfId*/,)
+Local nStyC		:= oExcel:AddStyles(/*numFmtId*/,/*fontId*/,nIdC/*fillId*/,/*borderId*/,/*xfId*/,)
+oExcel:ADDPlan()
+oExcel:nTamLinha	:= 30
+oExcel:Cell(1,1,"Efeito linear",,nStyL)
+oExcel:Cell(2,1,"Efeito do centro",,nStyC)
+oExcel:Gravar(GetTempPath(),.T.,.T.)
+```
+![image](https://user-images.githubusercontent.com/5121888/83551055-2e050f80-a4de-11ea-8124-f7e64dbf5d62.png)
+
+### Obs
+* Pode ser informado com RGB ou Alfa+RGB, onde FF mais opaco e 00 mais transparente.
