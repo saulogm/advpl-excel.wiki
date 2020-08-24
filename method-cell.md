@@ -36,7 +36,7 @@ Preenche uma informação na célula
 <tr>
 <td>cFormula</td>
 <td>caractere</td>
-<td>formula do excel no padrão inglês.</td>
+<td>formula do excel no padrão inglês e separador trocar ponto e virgula ";" por virgula ","</td>
 <td>&nbsp;</td>
 <td>(O conteúdo ainda deve ser preenchido, com resultado da formula)</td>
 </tr>
