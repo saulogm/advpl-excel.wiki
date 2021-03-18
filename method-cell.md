@@ -74,5 +74,4 @@ oExcel:Gravar(GetTempPath(),.T.,.T.)
 ![image](https://user-images.githubusercontent.com/5121888/83460131-0f4e3c80-a43c-11ea-9578-e68b24a1996b.png)
 
 ### Obs
-* As linhas e colunas devem ser informadas sempre de forma sequencial crescente.
 * https://www.guiadoexcel.com.br/traducao-das-formulas-excel-ingles-portugues/
