@@ -3,10 +3,12 @@
    * [New](https://github.com/saulogm/advpl-excel/wiki/method-new)
    * [AddPlan](https://github.com/saulogm/advpl-excel/wiki/method-ADDPlan)
    * [Pos](https://github.com/saulogm/advpl-excel/wiki/method-pos)
-   * [Cell](https://github.com/saulogm/advpl-excel/wiki/method-cell)
-   * [Gravar](https://github.com/saulogm/advpl-excel/wiki/method-Gravar)
    * [Ref](https://github.com/saulogm/advpl-excel/wiki/method-Ref)
    * [LocRef](https://github.com/saulogm/advpl-excel/wiki/method-LocRef)
+***
+ * Versão 1
+   * [Cell](https://github.com/saulogm/advpl-excel/wiki/method-cell)
+   * [Gravar](https://github.com/saulogm/advpl-excel/wiki/method-Gravar)
  * Métodos Estilos
    * [AddStyles](https://github.com/saulogm/advpl-excel/wiki/method-AddStyles)
    * [CorPreenc](https://github.com/saulogm/advpl-excel/wiki/method-CorPreenc)
