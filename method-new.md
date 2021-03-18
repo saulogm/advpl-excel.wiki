@@ -1,10 +1,32 @@
 # New
-:New(NomeArquivo)
+:New(NomeArquivo,cFileOpen)
 
 ***
-### Par‚metros 
-* NomeArquivo - Nome do arquivo sem extens„o para geraÁ„o. Opcional
+### Par√¢metros 
+* NomeArquivo - Nome do arquivo sem extens√£o para gera√ß√£o. Opcional
+* cFileOpen - Caminho completo do arquivo para editar ou ler. Opcional
 
 ***
 ### Retorno
 self - Objeto instanciado 
+
+### Exemplos
+Criar novo arquivo
+```advpl
+Local oExcel := YExcel():new("NovoArquivo")
+oExcel:ADDPlan() //Cria Planinha
+oExcel:Pos(1,1):SetValue("Ol√° Mundo") //Escreve
+oExcel:Save()    //Salvar
+oExcel:OpenApp() //Abrir Excel
+oExcel:Close()   //Fechar e limpar objeto
+```
+
+Abrir arquivo
+```advpl
+Local oExcel := YExcel():new(,"C:\temp\modelo.xlsx")
+oExcel:ADDPlan() //Cria Planinha
+oExcel:Pos(1,1):SetValue("Ol√° Mundo") //Altera conte√∫do
+oExcel:Save()    //Salvar
+oExcel:OpenApp() //Abrir Excel
+oExcel:Close()   //Fechar e limpar objeto
+```
