@@ -1,4 +1,4 @@
-# ADDPlan
+# AddPlan
 :ADDPlan(cNome,cCor)
 
 ***
