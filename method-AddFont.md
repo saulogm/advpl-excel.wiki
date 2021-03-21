@@ -83,12 +83,14 @@ self - Id da fonte
 ### Exemplos
 ```advpl
 Local oExcel 	:= YExcel():new()
-Local nPosFont		:= oExcel:AddFont(20,"00B050","Arial","2",,.T.,.T.,.T.,.T.)
-Local nPosStyle		:= oExcel:AddStyles(/*numFmtId*/,nPosFont/*fontId*/,/*fillId*/,/*borderId*/,/*xfId*/,)
+Local nPosFont	:= oExcel:AddFont(20,"00B050","Arial","2",,.T.,.T.,.T.,.T.)
+Local oStyle	:= oExcel:NewStyle():Setfont(nPosFont)
 oExcel:ADDPlan()
-oExcel:AddTamCol(1,1,30.00)
-oExcel:Cell(1,1,"Arial 20,Verde,Negrito,Italico,Sublinhado,Tachado",,nPosStyle)
-oExcel:Gravar(GetTempPath(),.T.,.T.)
+oExcel:AddTamCol(1,1,30)
+oExcel:Pos(1,1):SetValue("Arial 20,Verde,Negrito,Italico,Sublinhado,Tachado"):SetStyle(oStyle)
+oExcel:Save()    //Salvar
+oExcel:OpenApp() //Abrir Excel
+oExcel:Close()   //Fechar e limpar objeto
 ```
 ![image](https://user-images.githubusercontent.com/5121888/83555570-d74f0400-a4e4-11ea-886b-de2e5ba1d92c.png)
 
