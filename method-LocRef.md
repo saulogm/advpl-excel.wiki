@@ -23,6 +23,6 @@ Auxilia em obter linha e coluna de acordo com informação da referência.
 
 ### Exemplo
 ```advpl
-LocRef("A1")	//Retorno {1,1}
-LocRef("C5")	//Retorno {5,3}
+oExcel:LocRef("A1")	//Retorno {1,1}
+oExcel:LocRef("C5")	//Retorno {5,3}
 ```
