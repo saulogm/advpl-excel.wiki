@@ -17,7 +17,7 @@ Alteração de valores da célula posicionada
 <td>indefinido</td>
 <td>Valor para gravar na célula</td>
 <td>X</td>
-<td>Caractere/Numérico/Lógico/Data/Object(YEXCEL_DATETIME)&nbsp;</td>
+<td>Caractere/Numérico/Lógico/<br>Data/Object(YEXCEL_DATETIME)&nbsp;</td>
 </tr>
 <tr>
 <td>cFormula</td>
