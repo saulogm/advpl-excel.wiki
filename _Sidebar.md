@@ -7,14 +7,14 @@
    * [SetValue](https://github.com/saulogm/advpl-excel/wiki/method-setvalue)
    * [Ref](https://github.com/saulogm/advpl-excel/wiki/method-Ref)
    * [LocRef](https://github.com/saulogm/advpl-excel/wiki/method-LocRef)
-***
- * Versão 1
-   * [Cell](https://github.com/saulogm/advpl-excel/wiki/method-cell)
-   * [Gravar](https://github.com/saulogm/advpl-excel/wiki/method-Gravar)
  * Métodos Estilos
-   * [AddStyles](https://github.com/saulogm/advpl-excel/wiki/method-AddStyles)
    * [CorPreenc](https://github.com/saulogm/advpl-excel/wiki/method-CorPreenc)
    * [EfeitoPreenc](https://github.com/saulogm/advpl-excel/wiki/method-EfeitoPreenc)
    * [AddFont](https://github.com/saulogm/advpl-excel/wiki/method-AddFont)
    * [Alinhamento](https://github.com/saulogm/advpl-excel/wiki/method-Alinhamento)
    * [Borda](https://github.com/saulogm/advpl-excel/wiki/method-Borda)
+***
+ * Versão 1
+   * [Cell](https://github.com/saulogm/advpl-excel/wiki/method-cell)
+   * [Gravar](https://github.com/saulogm/advpl-excel/wiki/method-Gravar)
+   * [AddStyles](https://github.com/saulogm/advpl-excel/wiki/method-AddStyles)
