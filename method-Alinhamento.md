@@ -59,19 +59,21 @@ Local oAli1	:= oExcel:Alinhamento("center"/*cHorizontal*/,"center"/*cVertical*/,
 Local oAli2	:= oExcel:Alinhamento(/*cHorizontal*/,/*cVertical*/,.T./*lReduzCaber*/,/*lQuebraTexto*/,/*ntextRotation*/,)
 Local oAli3	:= oExcel:Alinhamento(/*cHorizontal*/,/*cVertical*/,/*lReduzCaber*/,.T./*lQuebraTexto*/,/*ntextRotation*/,)
 Local oAli4	:= oExcel:Alinhamento(/*cHorizontal*/,/*cVertical*/,/*lReduzCaber*/,/*lQuebraTexto*/,45/*ntextRotation*/,)
-Local nSty1	:= oExcel:AddStyles(/*numFmtId*/,/*fontId*/,/*fillId*/,/*borderId*/,/*xfId*/,{oAli1})
-Local nSty2	:= oExcel:AddStyles(/*numFmtId*/,/*fontId*/,/*fillId*/,/*borderId*/,/*xfId*/,{oAli2})
-Local nSty3	:= oExcel:AddStyles(/*numFmtId*/,/*fontId*/,/*fillId*/,/*borderId*/,/*xfId*/,{oAli3})
-Local nSty4	:= oExcel:AddStyles(/*numFmtId*/,/*fontId*/,/*fillId*/,/*borderId*/,/*xfId*/,{oAli4})
+Local oSty1	:= oExcel:NewStyle():SetaValores({oAli1})
+Local oSty2	:= oExcel:NewStyle():SetaValores({oAli2})
+Local oSty3	:= oExcel:NewStyle():SetaValores({oAli3})
+Local oSty4	:= oExcel:NewStyle():SetaValores({oAli4})
 oExcel:ADDPlan()
-oExcel:nTamLinha := 30
-oExcel:AddTamCol(1,1,30.00)
-oExcel:Cell(1,1,"H centralizado, V Centralizado",,nSty1)
-oExcel:Cell(2,1,"Reduz o tamanho da fonte para caber na célula",,nSty2)
-oExcel:Cell(3,1,"Quebra o texto grande em várias linhas e mantem o tamanho do texto",,nSty3)
-oExcel:nTamLinha := 80
-oExcel:Cell(4,1,"Rotação de 45 graus",,nSty4)
-oExcel:Gravar(GetTempPath(),.T.,.T.)
+oExcel:SetRowH(30)		//Tamanho das linhas
+oExcel:AddTamCol(1,1,30)	//Tamanho 30 para colunas
+oExcel:Pos(1,1):SetValue("H centralizado, V Centralizado"):SetStyle(oSty1)
+oExcel:Pos(2,1):SetValue("Reduz o tamanho da fonte para caber na célula"):SetStyle(oSty2)
+oExcel:Pos(3,1):SetValue("Quebra o texto grande em várias linhas e mantem o tamanho do texto"):SetStyle(oSty3)
+oExcel:Pos(4,1):SetValue("Rotação de 45 graus"):SetStyle(oSty4)
+oExcel:SetRowH(80,4)			//Tamanho da linha 4
+oExcel:Save()    //Salvar
+oExcel:OpenApp() //Abrir Excel
+oExcel:Close()   //Fechar e limpar objeto
 ```
 ![image](https://user-images.githubusercontent.com/5121888/83559961-cc4ba200-a4eb-11ea-83d1-d4feb9b213e5.png)
 
