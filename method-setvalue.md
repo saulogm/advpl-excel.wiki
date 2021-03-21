@@ -14,10 +14,10 @@ Alteração de valores da célula posicionada
 </tr>
 <tr>
 <td>xValor</td>
-<td>Caractere/Numérico/Lógico/Data/Object(YEXCEL_DATETIME)</td>
+<td>indefinido</td>
 <td>Valor para gravar na célula</td>
 <td>X</td>
-<td>&nbsp;</td>
+<td>Caractere/Numérico/Lógico/Data/Object(YEXCEL_DATETIME)&nbsp;</td>
 </tr>
 <tr>
 <td>cFormula</td>
