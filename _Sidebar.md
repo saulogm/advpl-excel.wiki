@@ -3,6 +3,8 @@
    * [New](https://github.com/saulogm/advpl-excel/wiki/method-new)
    * [AddPlan](https://github.com/saulogm/advpl-excel/wiki/method-ADDPlan)
    * [Pos](https://github.com/saulogm/advpl-excel/wiki/method-pos)
+   * [PosR](https://github.com/saulogm/advpl-excel/wiki/method-posr)
+   * [SetValue](https://github.com/saulogm/advpl-excel/wiki/method-setvalue)
    * [Ref](https://github.com/saulogm/advpl-excel/wiki/method-Ref)
    * [LocRef](https://github.com/saulogm/advpl-excel/wiki/method-LocRef)
 ***
