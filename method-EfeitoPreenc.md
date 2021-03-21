@@ -71,13 +71,16 @@ self - Id da cor de preenchimento
 Local oExcel 	:= YExcel():new()
 Local nIdL		:= oExcel:EfeitoPreenc(90,{{"FFFFFF",0},{"0072C4",1}}) //Efeito linear
 Local nIdC		:= oExcel:EfeitoPreenc(,{{"FFFFFF",0},{"0072C4",1}},"path",0.2,0.8,0.2,0.8) //Efeito do centro
-Local nStyL		:= oExcel:AddStyles(/*numFmtId*/,/*fontId*/,nIdL/*fillId*/,/*borderId*/,/*xfId*/,)
-Local nStyC		:= oExcel:AddStyles(/*numFmtId*/,/*fontId*/,nIdC/*fillId*/,/*borderId*/,/*xfId*/,)
+Local oStyL		:= oExcel:NewStyle():Setfill(nIdL)
+Local oStyC		:= oExcel:NewStyle():Setfill(nIdC)
 oExcel:ADDPlan()
-oExcel:nTamLinha	:= 30
-oExcel:Cell(1,1,"Efeito linear",,nStyL)
-oExcel:Cell(2,1,"Efeito do centro",,nStyC)
-oExcel:Gravar(GetTempPath(),.T.,.T.)
+oExcel:AddTamCol(1,1,15)
+oExcel:SetRowH(30)	//Tamanho 15 para colunas
+oExcel:Pos(1,1):SetValue("Efeito linear"):SetStyle(oStyL)
+oExcel:Pos(2,1):SetValue("Efeito do centro"):SetStyle(oStyC)
+oExcel:Save()    //Salvar
+oExcel:OpenApp() //Abrir Excel
+oExcel:Close()   //Fechar e limpar objeto
 ```
 ![image](https://user-images.githubusercontent.com/5121888/83551055-2e050f80-a4de-11ea-8124-f7e64dbf5d62.png)
 
