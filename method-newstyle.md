@@ -36,20 +36,20 @@ Cria objeto de estilo para aplicar em formatação de célula
 <tr>
 <td>Setfont(fontId)</td>
 <td>Informa a fonte do estilo</td>
-<td>oExcel:AddFont()</td>
+<td><a href="https://github.com/saulogm/advpl-excel/wiki/method-AddFont">oExcel:AddFont()</a></td>
 </tr>
 <td>Setfill(fillId)</td>
 <td>Informa o fundo do estilo</td>
-<td>oExcel:CorPreenc() oExcel:EfeitoPreenc()</td>
+<td><a href="https://github.com/saulogm/advpl-excel/wiki/method-CorPreenc">oExcel:CorPreenc()</a> <a href="https://github.com/saulogm/advpl-excel/wiki/method-EfeitoPreenc">oExcel:EfeitoPreenc()</a></td>
 <tr>
 <td>Setborder(borderId)</td>
 <td>Informa as bordas do estilo</td>
-<td>oExcel:Borda()</td>
+<td><a href="https://github.com/saulogm/advpl-excel/wiki/method-Borda">oExcel:Borda()</a></td>
 </tr>
 <tr>
 <td>SetaValores(aValores)</td>
 <td>Informa outros valores</td>
-<td>oExcel:Alinhamento()</td>
+<td><a href="https://github.com/saulogm/advpl-excel/wiki/method-Alinhamento">oExcel:Alinhamento()</a></td>
 </tr>
 <tr>
 <td>GetnumFmt()</td>
