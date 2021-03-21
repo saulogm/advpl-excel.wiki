@@ -8,6 +8,7 @@
    * [Ref](https://github.com/saulogm/advpl-excel/wiki/method-Ref)
    * [LocRef](https://github.com/saulogm/advpl-excel/wiki/method-LocRef)
  * Métodos Estilos
+   * [NewStyle](https://github.com/saulogm/advpl-excel/wiki/method-newstyle)
    * [CorPreenc](https://github.com/saulogm/advpl-excel/wiki/method-CorPreenc)
    * [EfeitoPreenc](https://github.com/saulogm/advpl-excel/wiki/method-EfeitoPreenc)
    * [AddFont](https://github.com/saulogm/advpl-excel/wiki/method-AddFont)
