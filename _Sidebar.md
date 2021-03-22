@@ -1,4 +1,5 @@
  * [Olá Mundo](https://github.com/saulogm/advpl-excel/wiki/Ol%C3%A1-Mundo)
+ * [Exemplo Ler xlsx](https://github.com/saulogm/advpl-excel/wiki/Exemplo-ler-planilha)
  * Métodos 
    * [New](https://github.com/saulogm/advpl-excel/wiki/method-new)
    * [AddPlan](https://github.com/saulogm/advpl-excel/wiki/method-ADDPlan)
