@@ -3,11 +3,18 @@
  * Métodos 
    * [New](https://github.com/saulogm/advpl-excel/wiki/method-new)
    * [AddPlan](https://github.com/saulogm/advpl-excel/wiki/method-ADDPlan)
+   * [SetValue](https://github.com/saulogm/advpl-excel/wiki/method-setvalue)
+   * [GetValue](#)
+ * Métodos Posicionamento e referência
    * [Pos](https://github.com/saulogm/advpl-excel/wiki/method-pos)
    * [PosR](https://github.com/saulogm/advpl-excel/wiki/method-posr)
-   * [SetValue](https://github.com/saulogm/advpl-excel/wiki/method-setvalue)
    * [Ref](https://github.com/saulogm/advpl-excel/wiki/method-Ref)
    * [LocRef](https://github.com/saulogm/advpl-excel/wiki/method-LocRef)
+   * [SetPlanAt](#)
+   * [GetPlanAt](#)
+   * [LenPlanAt](#)
+   * [LinTam](#)
+   * [ColTam](#)
  * Métodos Estilos
    * [NewStyle](https://github.com/saulogm/advpl-excel/wiki/method-newstyle)
    * [CorPreenc](https://github.com/saulogm/advpl-excel/wiki/method-CorPreenc)
