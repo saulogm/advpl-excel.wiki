@@ -48,8 +48,7 @@ oExcel:Pos(3,1):SetValue(20):SetStyle(oPosMoeda)
 oExcel:Pos(4,1):SetValue(30,"SUM(A2:A3)"):SetStyle(oPosMoeda)	//Fórmula
 oExcel:SetStyle(oPosMoeda,2,1,4,1)	//Altera estilos da linha 2 coluna 1 até linha 4 coluna 1
 
-oDateTime	:= oExcel:GetDateTime(date(),time())	//Formatando DateTime
-oExcel:Pos(5,1):SetValue(oDateTime)				//DataTime
+oExcel:Pos(5,1):SetDateTime(date(),time())				//DataTime
 oExcel:Save()    //Salvar
 oExcel:OpenApp() //Abrir Excel
 oExcel:Close()   //Fechar e limpar objeto
