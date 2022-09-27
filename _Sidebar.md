@@ -4,7 +4,7 @@
    * [New](https://github.com/saulogm/advpl-excel/wiki/method-new)
    * [AddPlan](https://github.com/saulogm/advpl-excel/wiki/method-ADDPlan)
    * [SetValue](https://github.com/saulogm/advpl-excel/wiki/method-setvalue)
-   * [GetValue](#)
+   * [GetValue](https://github.com/saulogm/advpl-excel/wiki/method-getvalue)
  * Métodos Posicionamento e referência
    * [Pos](https://github.com/saulogm/advpl-excel/wiki/method-pos)
    * [PosR](https://github.com/saulogm/advpl-excel/wiki/method-posr)
