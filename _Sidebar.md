@@ -10,11 +10,11 @@
    * [PosR](https://github.com/saulogm/advpl-excel/wiki/method-posr)
    * [Ref](https://github.com/saulogm/advpl-excel/wiki/method-Ref)
    * [LocRef](https://github.com/saulogm/advpl-excel/wiki/method-LocRef)
-   * [SetPlanAt](#)
-   * [GetPlanAt](#)
-   * [LenPlanAt](#)
-   * [LinTam](#)
-   * [ColTam](#)
+   * SetPlanAt
+   * GetPlanAt
+   * LenPlanAt
+   * LinTam
+   * ColTam
  * Métodos Estilos
    * [NewStyle](https://github.com/saulogm/advpl-excel/wiki/method-newstyle)
    * [CorPreenc](https://github.com/saulogm/advpl-excel/wiki/method-CorPreenc)
@@ -22,6 +22,20 @@
    * [AddFont](https://github.com/saulogm/advpl-excel/wiki/method-AddFont)
    * [Alinhamento](https://github.com/saulogm/advpl-excel/wiki/method-Alinhamento)
    * [Borda](https://github.com/saulogm/advpl-excel/wiki/method-Borda)
+ * Preenchimento em massa (bulk)
+   * Exemplo 1 -  Básico
+   * BulkNewField - Definição de novas colunas do bulk
+   * DefBulkLine - Criar definição de campos para preenchimento em massa
+   * SetValueBulk - Definir valor para preenchimento de bulk
+   * SetBulkLine - Preenche a linha em bulk do Excel
+   * FlushBulk - Atualiza dados do Excel
+ * Preenchimento Excel com Query/Alias
+   * Exemplo 1 - Básico 
+   * Exemplo 2 - com formato tabela do Excel
+   * Alias2Tab - Preenche o Excel baseado no alias
+   * NewFldTab - Altera definição de campos ou cria novo campo
+   * DefSubTotal - Cria subtotal e agrupamento de subtotal
+   * NewRuleLine - Regra de formatação de linhas
 ***
  * Versão 1
    * [Cell](https://github.com/saulogm/advpl-excel/wiki/method-cell)
