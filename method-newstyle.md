@@ -49,7 +49,7 @@ Cria objeto de estilo para aplicar em formatação de célula
 <tr>
 <td>SetaValores(aValores)</td>
 <td>Informa outros valores</td>
-<td><a href="https://github.com/saulogm/advpl-excel/wiki/method-Alinhamento">oExcel:Alinhamento()</a></td>
+<td><a href="https://github.com/saulogm/advpl-excel/wiki/method-Alinhamento">oExcel:Alinhamento()</a> e/ou <a href="https://github.com/saulogm/advpl-excel/wiki/method-cellprotection">oExcel:Cellprotection()</a></td>
 </tr>
 <tr>
 <td>GetnumFmt()</td>
