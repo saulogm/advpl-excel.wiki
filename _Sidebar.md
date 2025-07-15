@@ -23,6 +23,7 @@
    * [AddFont](https://github.com/saulogm/advpl-excel/wiki/method-AddFont)
    * [Alinhamento](https://github.com/saulogm/advpl-excel/wiki/method-Alinhamento)
    * [Borda](https://github.com/saulogm/advpl-excel/wiki/method-Borda)
+   * [Cellprotection](https://github.com/saulogm/advpl-excel/wiki/method‐cellprotection)
  * Preenchimento em massa (bulk)
    * Exemplo 1 -  Básico
    * BulkNewField - Definição de novas colunas do bulk
