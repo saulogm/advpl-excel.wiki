@@ -1,32 +1,51 @@
 # New
-:New(NomeArquivo,cFileOpen)
+:New(cNomeFile,cFileOpen,cTipo)<br>
+Construtor da classe `custom.excel.Xlsx` (fonte `src/custom.excel.tlpp`)
 
 ***
-### Parâmetros 
-* NomeArquivo - Nome do arquivo sem extensão para geração. Opcional
-* cFileOpen - Caminho completo do arquivo para editar ou ler. Opcional
+### Parâmetros
+| Parâmetro | Tipo | Descrição | Obrigatório | Obs |
+|-----------|------|-----------|-------------|-----|
+| cNomeFile | caractere | Nome do arquivo sem extensão para geração | | Se omitido, gera um nome automático |
+| cFileOpen | caractere | Caminho completo de um arquivo existente para editar ou ler | | |
+| cTipo | caractere | Tipo de processamento (tabela abaixo) | | Default "A" |
 
-***
+### Tipos de processamento (cTipo)
+| Tipo | Descrição |
+|------|-----------|
+| "A" | Arquivo - grava os dados diretamente em disco no servidor (padrão). Mais leve em memória, porém não permite consultar dados já gravados ([GetValue](https://github.com/saulogm/advpl-excel/wiki/method-getvalue), [LinTam](https://github.com/saulogm/advpl-excel/wiki/method-LinTam), [ColTam](https://github.com/saulogm/advpl-excel/wiki/method-ColTam)) |
+| "M" | Memória - mantém os dados em memória, permitindo leitura e alteração das células |
+| "B" | Banco de dados - usa tabelas temporárias, indicado para volumes muito grandes (uso com [bulk](https://github.com/saulogm/advpl-excel/wiki/Exemplo-bulk)) |
+
 ### Retorno
-self - Objeto instanciado 
+Objeto - self (instância da classe)
 
 ### Exemplos
 Criar novo arquivo
 ```advpl
-Local oExcel := YExcel():new("NovoArquivo")
-oExcel:ADDPlan() //Cria Planinha
+Local oExcel := custom.excel.Xlsx():New("NovoArquivo")
+oExcel:ADDPlan() //Cria Planilha
 oExcel:Pos(1,1):SetValue("Olá Mundo") //Escreve
 oExcel:Save()    //Salvar
 oExcel:OpenApp() //Abrir Excel
 oExcel:Close()   //Fechar e limpar objeto
 ```
 
-Abrir arquivo
+Abrir arquivo existente
 ```advpl
-Local oExcel := YExcel():new(,"C:\temp\modelo.xlsx")
-oExcel:ADDPlan() //Cria Planinha
+Local oExcel := custom.excel.Xlsx():New(cFileOpen="C:\temp\modelo.xlsx")
+oExcel:SetPlanAt(1) //Posiciona na primeira planilha
 oExcel:Pos(1,1):SetValue("Olá Mundo") //Altera conteúdo
 oExcel:Save()    //Salvar
 oExcel:OpenApp() //Abrir Excel
 oExcel:Close()   //Fechar e limpar objeto
 ```
+
+Criar em banco de dados temporário (grandes volumes)
+```advpl
+Local oExcel := custom.excel.Xlsx():New(cNomeFile="Relatorio",cTipo="B")
+```
+
+### Obs
+Com `using namespace custom.excel` no início do fonte, a instância pode ser criada como `Xlsx():New(...)`.<br>
+A classe legada `YExcel` (fonte `src/YEXCEL.prw`) continua funcionando como herança de `custom.excel.Xlsx`.

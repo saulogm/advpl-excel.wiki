@@ -68,13 +68,13 @@ self - Id da cor de preenchimento
 
 ### Exemplos
 ```advpl
-Local oExcel 	:= YExcel():new()
-Local nIdL	:= oExcel:EfeitoPreenc(90,{{"FFFFFF",0},{"0072C4",1}}) //Efeito linear
-Local nIdC	:= oExcel:EfeitoPreenc(,{{"FFFFFF",0},{"0072C4",1}},"path",0.2,0.8,0.2,0.8) //Efeito do centro
+Local oExcel 	:= custom.excel.Xlsx():New()
+Local nIdL	:= oExcel:EfeitoPreenc(nAngulo=90,aCores={{"FFFFFF",0},{"0072C4",1}}) //Efeito linear
+Local nIdC	:= oExcel:EfeitoPreenc(aCores={{"FFFFFF",0},{"0072C4",1}},ctype="path",nleft=0.2,nright=0.8,ntop=0.2,nbottom=0.8) //Efeito do centro
 Local oStyL	:= oExcel:NewStyle():Setfill(nIdL)
 Local oStyC	:= oExcel:NewStyle():Setfill(nIdC)
 oExcel:ADDPlan()
-oExcel:AddTamCol(1,1,15)
+oExcel:AddTamCol(nMin=1,nMax=1,nWidth=15)
 oExcel:SetRowH(30)	//Tamanho 15 para colunas
 oExcel:Pos(1,1):SetValue("Efeito linear"):SetStyle(oStyL)
 oExcel:Pos(2,1):SetValue("Efeito do centro"):SetStyle(oStyC)

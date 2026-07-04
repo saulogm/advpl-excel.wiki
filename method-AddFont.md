@@ -82,11 +82,11 @@ self - Id da fonte
 
 ### Exemplos
 ```advpl
-Local oExcel 	:= YExcel():new()
-Local nPosFont	:= oExcel:AddFont(20,"00B050","Arial","2",,.T.,.T.,.T.,.T.)
+Local oExcel 	:= custom.excel.Xlsx():New()
+Local nPosFont	:= oExcel:AddFont(nTamanho=20,xCorRGB="00B050",cNome="Arial",cfamily="2",lNegrito=.T.,lItalico=.T.,lSublinhado=.T.,lTachado=.T.)
 Local oStyle	:= oExcel:NewStyle():Setfont(nPosFont)
 oExcel:ADDPlan()
-oExcel:AddTamCol(1,1,30)
+oExcel:AddTamCol(nMin=1,nMax=1,nWidth=30)
 oExcel:Pos(1,1):SetValue("Arial 20,Verde,Negrito,Italico,Sublinhado,Tachado"):SetStyle(oStyle)
 oExcel:Save()    //Salvar
 oExcel:OpenApp() //Abrir Excel

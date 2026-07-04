@@ -1,5 +1,5 @@
 # Pos
-:Pos(nLinha,nColuna)<br>
+:Pos(nLinha,nColuna,nPlanilha)<br>
 Posiciona na linha e coluna para utilizar a célula posicionada
 
 ***
@@ -26,11 +26,21 @@ Posiciona na linha e coluna para utilizar a célula posicionada
 <td>X</td>
 <td>&nbsp;</td>
 </tr>
+<tr>
+<td>nPlanilha</td>
+<td>numérico</td>
+<td>Planilha para posicionamento</td>
+<td>&nbsp;</td>
+<td>Default = planilha atual</td>
+</tr>
 </table>
+
+### Retorno
+Objeto - self (permite encadeamento, ex: `oExcel:Pos(1,1):SetValue("..."):SetStyle(oStyle)`)
 
 ### Exemplo
 ```advpl
-Local oExcel 		:= YExcel():new()
+Local oExcel 		:= custom.excel.Xlsx():New()
 Local oPosMoeda		:= oExcel:NewStyle():SetnumFmt(44)
 oExcel:ADDPlan()
 oExcel:Pos(1,1):SetValue("Olá Mundo") //Posiciona na A1 e já escreve

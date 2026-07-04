@@ -32,8 +32,8 @@ nId - Id da planilha
 
 ### Exemplo
 ```advpl
-oExcel:ADDPlan("Planilha1","002060")
-oExcel:ADDPlan("Planilha2","70AD47")
+oExcel:ADDPlan(cNome="Planilha1",cCor="002060")
+oExcel:ADDPlan(cNome="Planilha2",cCor="70AD47")
 oExcel:ADDPlan("Planilha3")
 ```
 

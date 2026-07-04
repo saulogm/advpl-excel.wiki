@@ -1,5 +1,24 @@
 Welcome to the advpl-excel wiki!
 
+Biblioteca para geração e leitura de arquivos Excel (xlsx) no Protheus, sem depender do Excel instalado no servidor.
+
+## Fonte (TLPP)
+O fonte principal é o [src/custom.excel.tlpp](https://github.com/saulogm/advpl-excel/blob/master/src/custom.excel.tlpp), escrito em **TLPP** com o namespace `custom.excel`. A classe principal é a `Xlsx`:
+
+```advpl
+Local oExcel := custom.excel.Xlsx():New()
+```
+
+Com `using namespace custom.excel` no início do fonte, a instância pode ser criada como `Xlsx():New()`.
+
+### Compatibilidade com a versão AdvPL (YExcel)
+A classe legada `YExcel` continua funcionando: o fonte [src/YEXCEL.prw](https://github.com/saulogm/advpl-excel/blob/master/src/YEXCEL.prw) é um wrapper de compatibilidade que herda de `custom.excel.Xlsx` (assim como `YExcel_Style`, `YExcel_StyleRules` e `YExcel_Table`). Código existente com `YExcel():new()` não precisa ser alterado, mas recomenda-se usar a forma TLPP com namespace nos fontes novos.
+
+## Primeiros passos
 * [Olá Mundo](https://github.com/saulogm/advpl-excel/wiki/Ol%C3%A1-Mundo)
-* [Exemplo Completo](https://github.com/saulogm/advpl-excel/blob/master/exemplo/tstyexcel.prw)
+* [Exemplo Completo](https://github.com/saulogm/advpl-excel/blob/master/exemplo/tstyexcel.prw) (função tstyexcel)
 * [Exemplo Ler xlsx](https://github.com/saulogm/advpl-excel/wiki/Exemplo-ler-planilha)
+* [Exemplo Preenchimento com Query/Alias](https://github.com/saulogm/advpl-excel/wiki/Exemplo-query-alias)
+* [Exemplo Preenchimento em massa (bulk)](https://github.com/saulogm/advpl-excel/wiki/Exemplo-bulk)
+
+A lista completa de métodos está na barra lateral.

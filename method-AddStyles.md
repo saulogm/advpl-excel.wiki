@@ -65,21 +65,21 @@ Cria estilo para ser usado na célula.
 
 ### Exemplo
 ```advpl
-Local oExcel 		:= YExcel():new()
+Local oExcel 		:= custom.excel.Xlsx():New()
 Local nPosCor		:= oExcel:CorPreenc("FF0000FF")	//Cor de Fundo Azul
-Local nPosFont		:= oExcel:AddFont(12,"FFFFFFFF","Calibri","2")	//Fonte Tamanho 12, cor Branco, Estilo Calibri 
-Local oAlinhamento	:= oExcel:Alinhamento("center","center")		//Alinhamento centro vertial e horizontal
-Local nPosBorda		:= oExcel:Borda("ALL","FFFF0000","thick")		//Borda
-Local nFmtNum2		:= oExcel:AddFmtNum(2/*nDecimal*/,.T./*lMilhar*/,/*cPrefixo*/,/*cSufixo*/,"("/*cNegINI*/,")"/*cNegFim*/,/*cValorZero*/,/*cCor*/,"Red"/*cCorNeg*/,/*nNumFmtId*/)
-Local nPosStyle		:= oExcel:AddStyles(/*numFmtId*/,nPosFont/*fontId*/,nPosCor/*fillId*/,nPosBorda/*borderId*/,/*xfId*/,{oAlinhamento})
-Local nPosNum		:= oExcel:AddStyles(nFmtNum2/*numFmtId*/,/*fontId*/,/*fillId*/,/*borderId*/,/*xfId*/,)
-Local nPosMoeda		:= oExcel:AddStyles(44/*numFmtId*/,/*fontId*/,/*fillId*/,/*borderId*/,/*xfId*/)	//Formato de Moeda
+Local nPosFont		:= oExcel:AddFont(nTamanho=12,xCorRGB="FFFFFFFF",cNome="Calibri",cfamily="2")	//Fonte Tamanho 12, cor Branco, Estilo Calibri 
+Local oAlinhamento	:= oExcel:Alinhamento(cHorizontal="center",cVertical="center")		//Alinhamento centro vertial e horizontal
+Local nPosBorda		:= oExcel:Borda(cTipo="ALL",cCor="FFFF0000",cModelo="thick")		//Borda
+Local nFmtNum2		:= oExcel:AddFmtNum(nDecimal=2,lMilhar=.T.,cNegINI="(",cNegFim=")",cCorNeg="Red")
+Local nPosStyle		:= oExcel:AddStyles(fontId=nPosFont,fillId=nPosCor,nborderId=nPosBorda,aValores={oAlinhamento})
+Local nPosNum		:= oExcel:AddStyles(nFmtNum2)
+Local nPosMoeda		:= oExcel:AddStyles(44)	//Formato de Moeda
 oExcel:ADDPlan()
-oExcel:Cell(1,1,"TESTE EXCEL",,nPosStyle)	//Texto formatado
-oExcel:Cell(2,1,10,,nPosNum)				//Numero
-oExcel:Cell(3,1,-10.2,,nPosNum)				//Numero negativo
-oExcel:Cell(4,1,123456789.5,,nPosMoeda)		//Moeda
-oExcel:Gravar(GetTempPath(),.T.,.T.)
+oExcel:Cell(nLinha=1,nColuna=1,xValor="TESTE EXCEL",xStyle=nPosStyle)	//Texto formatado
+oExcel:Cell(nLinha=2,nColuna=1,xValor=10,xStyle=nPosNum)				//Numero
+oExcel:Cell(nLinha=3,nColuna=1,xValor=-10.2,xStyle=nPosNum)				//Numero negativo
+oExcel:Cell(nLinha=4,nColuna=1,xValor=123456789.5,xStyle=nPosMoeda)		//Moeda
+oExcel:Gravar(cLocal=GetTempPath(),lAbrir=.T.,lDelSrv=.T.)
 ```
 
 ### Imagem

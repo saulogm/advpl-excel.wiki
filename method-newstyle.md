@@ -14,7 +14,7 @@ Cria objeto de estilo para aplicar em formatação de célula
 </tr>
 <tr>
 <td>oStyleClone</td>
-<td>Object YExcel_Style</td>
+<td>Object custom.excel.Style</td>
 <td>Se esse parâmetro for passado cria um novo estilo baseado no estilo informado</td>
 <td>&nbsp;</td>
 <td>Toda formatação não definida no novo estilo será buscada se tem no estilo pai</td>
@@ -80,15 +80,15 @@ Cria objeto de estilo para aplicar em formatação de célula
 
 ### Exemplo
 ```advpl
-Local oExcel 		:= YExcel():new()
+Local oExcel 		:= custom.excel.Xlsx():New()
 Local nPosCor		:= oExcel:CorPreenc("FF0000FF")                //Cor de Fundo Azul
 Local nPosCorL		:= oExcel:CorPreenc("FFDCE6F1")                //Cor de Fundo Azul linhas
-Local nPosFont		:= oExcel:AddFont(12,"FFFFFFFF","Calibri","2") //Fonte Branca
-Local nPosFont2		:= oExcel:AddFont(12,"FF000000","Calibri","2") //Fonte Preto
-Local oAlinhamento	:= oExcel:Alinhamento("center","center")       //Alinhamento center
-Local nPosBordTB	:= oExcel:Borda("TB","FFFF0000","thick")       //Borda top/bottom
-Local nPosBordL		:= oExcel:Borda("LTB","FFFF0000","thick")      //Borda top/bottom/left
-Local nPosBordR		:= oExcel:Borda("RTB","FFFF0000","thick")      //Borda top/bottom/right
+Local nPosFont		:= oExcel:AddFont(nTamanho=12,xCorRGB="FFFFFFFF",cNome="Calibri",cfamily="2") //Fonte Branca
+Local nPosFont2		:= oExcel:AddFont(nTamanho=12,xCorRGB="FF000000",cNome="Calibri",cfamily="2") //Fonte Preto
+Local oAlinhamento	:= oExcel:Alinhamento(cHorizontal="center",cVertical="center")       //Alinhamento center
+Local nPosBordTB	:= oExcel:Borda(cTipo="TB",cCor="FFFF0000",cModelo="thick")       //Borda top/bottom
+Local nPosBordL		:= oExcel:Borda(cTipo="LTB",cCor="FFFF0000",cModelo="thick")      //Borda top/bottom/left
+Local nPosBordR		:= oExcel:Borda(cTipo="RTB",cCor="FFFF0000",cModelo="thick")      //Borda top/bottom/right
 Local oPosCab,oPosCabL,oPosCabR
 Local oPosStyle,oPosMoeda,oPosNum
 
@@ -102,10 +102,10 @@ oPosCabR := oExcel:NewStyle(oPosCab):Setborder(nPosBordR)
 //Estilo para linhas
 oPosStyle := oExcel:NewStyle():Setfont(nPosFont2):Setfill(nPosCorL)
 oPosMoeda := oExcel:NewStyle(oPosStyle):SetnumFmt(44)  //Estilo para linha moeda
-oPosNum   := oExcel:NewStyle(oPosStyle):SetnumFmt(oExcel:AddFmtNum(2,.T.))  //Estilo para numero com duas casas decimais e separação de milhar
+oPosNum   := oExcel:NewStyle(oPosStyle):SetnumFmt(oExcel:AddFmtNum(nDecimal=2,lMilhar=.T.))  //Estilo para numero com duas casas decimais e separação de milhar
 
 oExcel:ADDPlan()
-oExcel:AddTamCol(1,5,15)	//Tamanho 15 para colunas
+oExcel:AddTamCol(nMin=1,nMax=5,nWidth=15)	//Tamanho 15 para colunas
 oExcel:Pos(1,1):SetValue("Linha"):SetStyle(oPosCabL)
 oExcel:Pos(1,2):SetValue("Filial"):SetStyle(oPosCab)
 oExcel:Pos(1,3):SetValue("Venda"):SetStyle(oPosCab)
@@ -124,9 +124,9 @@ oExcel:Pos(3,3):SetValue(3000)
 oExcel:Pos(3,4):SetValue(30)
 oExcel:Pos(3,5):SetValue(date())
 
-oExcel:SetStyle(oPosStyle,2,1,3,5)	//Altera estilos da linha 2 coluna 1 até linha 3 coluna 5
-oExcel:SetStyle(oPosMoeda,2,4,3,4)	//Altera estilos da coluna 4 nas linhas 2 e 3
-oExcel:SetStyle(oPosNum,2,3,3,3)	//Altera estilos da coluna 3 nas linhas 2 e 3
+oExcel:SetStyle(xStyle=oPosStyle,nLinha=2,nColuna=1,nLinha2=3,nColuna2=5)	//Altera estilos da linha 2 coluna 1 até linha 3 coluna 5
+oExcel:SetStyle(xStyle=oPosMoeda,nLinha=2,nColuna=4,nLinha2=3,nColuna2=4)	//Altera estilos da coluna 4 nas linhas 2 e 3
+oExcel:SetStyle(xStyle=oPosNum,nLinha=2,nColuna=3,nLinha2=3,nColuna2=3)	//Altera estilos da coluna 3 nas linhas 2 e 3
 
 oExcel:Save()    //Salvar
 oExcel:OpenApp() //Abrir Excel

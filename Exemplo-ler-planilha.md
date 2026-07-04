@@ -5,7 +5,7 @@ Exemplo de leitura de um arquivo do excel
 Local aTamLin
 Local nContP,nContL,nContC
 Local xValor
-Local oExcel	:= YExcel():new(,"C:\temp\TstYExcel.xlsx")
+Local oExcel	:= custom.excel.Xlsx():New(cFileOpen="C:\temp\TstYExcel.xlsx")
 
 For nContP:=1 to oExcel:LenPlanAt()	//Ler as Planilhas
 	oExcel:SetPlanAt(nContP)	//Informa qual a planilha atual
@@ -28,3 +28,6 @@ For nContP:=1 to oExcel:LenPlanAt()	//Ler as Planilhas
 Next
 oExcel:Close()
 ```
+
+### Métodos utilizados
+[LenPlanAt](https://github.com/saulogm/advpl-excel/wiki/method-LenPlanAt) - [SetPlanAt](https://github.com/saulogm/advpl-excel/wiki/method-SetPlanAt) - [GetPlanAt](https://github.com/saulogm/advpl-excel/wiki/method-GetPlanAt) - [LinTam](https://github.com/saulogm/advpl-excel/wiki/method-LinTam) - [ColTam](https://github.com/saulogm/advpl-excel/wiki/method-ColTam) - [GetValue](https://github.com/saulogm/advpl-excel/wiki/method-getvalue) - [Ref](https://github.com/saulogm/advpl-excel/wiki/method-Ref)

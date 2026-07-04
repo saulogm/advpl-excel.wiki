@@ -54,23 +54,23 @@ self - Objeto de alinhamento
 
 ### Exemplos
 ```advpl
-Local oExcel 	:= YExcel():new()
-Local oAli1	:= oExcel:Alinhamento("center"/*cHorizontal*/,"center"/*cVertical*/,/*lReduzCaber*/,/*lQuebraTexto*/,/*ntextRotation*/,)
-Local oAli2	:= oExcel:Alinhamento(/*cHorizontal*/,/*cVertical*/,.T./*lReduzCaber*/,/*lQuebraTexto*/,/*ntextRotation*/,)
-Local oAli3	:= oExcel:Alinhamento(/*cHorizontal*/,/*cVertical*/,/*lReduzCaber*/,.T./*lQuebraTexto*/,/*ntextRotation*/,)
-Local oAli4	:= oExcel:Alinhamento(/*cHorizontal*/,/*cVertical*/,/*lReduzCaber*/,/*lQuebraTexto*/,45/*ntextRotation*/,)
+Local oExcel 	:= custom.excel.Xlsx():New()
+Local oAli1	:= oExcel:Alinhamento(cHorizontal="center",cVertical="center")
+Local oAli2	:= oExcel:Alinhamento(lReduzCaber=.T.)
+Local oAli3	:= oExcel:Alinhamento(lQuebraTexto=.T.)
+Local oAli4	:= oExcel:Alinhamento(ntextRotation=45)
 Local oSty1	:= oExcel:NewStyle():SetaValores({oAli1})
 Local oSty2	:= oExcel:NewStyle():SetaValores({oAli2})
 Local oSty3	:= oExcel:NewStyle():SetaValores({oAli3})
 Local oSty4	:= oExcel:NewStyle():SetaValores({oAli4})
 oExcel:ADDPlan()
 oExcel:SetRowH(30)		//Tamanho das linhas
-oExcel:AddTamCol(1,1,30)	//Tamanho 30 para colunas
+oExcel:AddTamCol(nMin=1,nMax=1,nWidth=30)	//Tamanho 30 para colunas
 oExcel:Pos(1,1):SetValue("H centralizado, V Centralizado"):SetStyle(oSty1)
 oExcel:Pos(2,1):SetValue("Reduz o tamanho da fonte para caber na célula"):SetStyle(oSty2)
 oExcel:Pos(3,1):SetValue("Quebra o texto grande em várias linhas e mantem o tamanho do texto"):SetStyle(oSty3)
 oExcel:Pos(4,1):SetValue("Rotação de 45 graus"):SetStyle(oSty4)
-oExcel:SetRowH(80,4)			//Tamanho da linha 4
+oExcel:SetRowH(nHeight=80,nLinha=4)			//Tamanho da linha 4
 oExcel:Save()    //Salvar
 oExcel:OpenApp() //Abrir Excel
 oExcel:Close()   //Fechar e limpar objeto

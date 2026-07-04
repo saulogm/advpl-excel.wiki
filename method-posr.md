@@ -23,7 +23,7 @@ Posiciona na linha e coluna pela referência para utilizar a célula posicionada
 
 ### Exemplo
 ```advpl
-Local oExcel 		:= YExcel():new()
+Local oExcel 		:= custom.excel.Xlsx():New()
 Local oPosMoeda		:= oExcel:NewStyle():SetnumFmt(44)
 oExcel:ADDPlan()
 oExcel:PosR("A1"):SetValue("Olá Mundo") //Posiciona na A1 e já escreve

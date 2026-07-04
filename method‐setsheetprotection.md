@@ -136,7 +136,7 @@ self - objeto excel
 
 ### Exemplo
 ```advpl
-Local oExcel := YExcel():new()
+Local oExcel := custom.excel.Xlsx():New()
 oExcel:ADDPlan() //Cria Planinha
 oExcel:Pos(1,1):SetValue("A senha é 123") //Escreve
 oExcel:SetsheetProtection("123") //Proteger a Planilha

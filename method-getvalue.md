@@ -44,7 +44,7 @@ Recuperar valores da célula posicionada
 
 ### Exemplo
 ```advpl
-Local oExcel 		:= YExcel():new()
+Local oExcel 		:= custom.excel.Xlsx():New()
 Local lAchou
 Local cArquivo
 //Cria exemplo para posterior leitura
@@ -56,7 +56,7 @@ cArquivo := oExcel:Save()	//Salvar
 oExcel:Close()			//Fechar e limpar objeto
 
 //Leitura
-oExcel	:= YExcel():new(,cArquivo)
+oExcel	:= custom.excel.Xlsx():New(cFileOpen=cArquivo)
 
 ConOut(oExcel:Pos(1,1):GetValue())		//Retorna "TESTE EXCEL"
 ConOut(oExcel:GetValue(2,1))			//Retorna 10

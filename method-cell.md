@@ -51,23 +51,23 @@ Preenche uma informação na célula
 
 ### Exemplo
 ```advpl
-Local oExcel 		:= YExcel():new()
+Local oExcel 		:= custom.excel.Xlsx():New()
 Local nPosCor		:= oExcel:CorPreenc("FF0000FF")	//Cor de Fundo Azul
-Local nPosFont		:= oExcel:AddFont(12,"FFFFFFFF","Calibri","2")
-Local oAlinhamento	:= oExcel:Alinhamento("center","center")
-Local nPosBorda		:= oExcel:Borda("ALL","FFFF0000","thick")
-Local nPosStyle		:= oExcel:AddStyles(/*numFmtId*/,nPosFont/*fontId*/,nPosCor/*fillId*/,nPosBorda/*borderId*/,/*xfId*/,{oAlinhamento})
+Local nPosFont		:= oExcel:AddFont(nTamanho=12,xCorRGB="FFFFFFFF",cNome="Calibri",cfamily="2")
+Local oAlinhamento	:= oExcel:Alinhamento(cHorizontal="center",cVertical="center")
+Local nPosBorda		:= oExcel:Borda(cTipo="ALL",cCor="FFFF0000",cModelo="thick")
+Local nPosStyle		:= oExcel:AddStyles(fontId=nPosFont,fillId=nPosCor,nborderId=nPosBorda,aValores={oAlinhamento})
 Local oDateTime
 oExcel:ADDPlan()
-oExcel:Cell(1,1,"TESTE EXCEL",,nPosStyle)
-oExcel:Cell(1,2,Date())
-oExcel:Cell(1,3,.T.)
-oExcel:Cell(2,1,1)
-oExcel:Cell(3,1,2)
-oExcel:Cell(4,1,3,"SUM(A2:A3)")
-oDateTime	:= oExcel:GetDateTime(date(),time())	//Formatando DateTime
-oExcel:Cell(5,1,oDateTime)
-oExcel:Gravar(GetTempPath(),.T.,.T.)
+oExcel:Cell(nLinha=1,nColuna=1,xValor="TESTE EXCEL",nStyle=nPosStyle)
+oExcel:Cell(nLinha=1,nColuna=2,xValor=Date())
+oExcel:Cell(nLinha=1,nColuna=3,xValor=.T.)
+oExcel:Cell(nLinha=2,nColuna=1,xValor=1)
+oExcel:Cell(nLinha=3,nColuna=1,xValor=2)
+oExcel:Cell(nLinha=4,nColuna=1,xValor=3,cFormula="SUM(A2:A3)")
+oDateTime	:= oExcel:GetDateTime(dData=date(),cTime=time())	//Formatando DateTime
+oExcel:Cell(nLinha=5,nColuna=1,xValor=oDateTime)
+oExcel:Gravar(cLocal=GetTempPath(),lAbrir=.T.,lDelSrv=.T.)
 ```
 
 ### Imagem

@@ -37,5 +37,5 @@ Gravar arquivo do Excel
 
 ### Exemplo
 ```advpl
-	oExcel:Gravar(GetTempPath(),.T.,.T.)
+	oExcel:Gravar(cLocal=GetTempPath(),lAbrir=.T.,lDelSrv=.T.)
 ```

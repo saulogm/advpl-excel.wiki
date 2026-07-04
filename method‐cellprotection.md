@@ -32,16 +32,16 @@ oprotection - Objeto da tag protection
 
 ### Exemplo
 ```advpl
-Local oExcel := YExcel():new()
+Local oExcel := custom.excel.Xlsx():New()
 Local oSemBloq		:= oExcel:Cellprotection(.F.)		//Célula não Bloqueada
-Local oOculForm		:= oExcel:Cellprotection(,.T.)		//Célula Oculta formulas
+Local oOculForm		:= oExcel:Cellprotection(lhidden=.T.)		//Célula Oculta formulas
 Local oProtecao1	:= oExcel:NewStyle():SetaValores({oSemBloq})
 Local oProtecao2	:= oExcel:NewStyle():SetaValores({oOculForm})
 
 oExcel:ADDPlan() //Cria Planinha
 oExcel:Pos(1,1):SetValue("A senha é 123") //Escreve
 oExcel:Pos(2,1):SetValue("Aqui pode editar"):SetStyle(oProtecao1)	//Permitir editar essa célula
-oExcel:Pos(3,1):SetValue(30,"15+15"):SetStyle(oProtecao2)	//Ocultar formula
+oExcel:Pos(3,1):SetValue(xValor=30,cFormula="15+15"):SetStyle(oProtecao2)	//Ocultar formula
 oExcel:SetsheetProtection("123") //Proteger a Planilha
 oExcel:Save()    //Salvar
 oExcel:OpenApp() //Abrir Excel
