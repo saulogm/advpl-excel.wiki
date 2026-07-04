@@ -53,6 +53,24 @@
    * [SetHeader / SetFooter](https://github.com/saulogm/advpl-excel/wiki/method-SetHeader)
  * Métodos Imagens
    * [ADDImg / Img](https://github.com/saulogm/advpl-excel/wiki/method-ADDImg)
+ * Gráficos (Charts)
+   * [Visão Geral — Tipos suportados](https://github.com/saulogm/advpl-excel/wiki/Graficos)
+   * [Exemplo Completo](https://github.com/saulogm/advpl-excel/wiki/Exemplo-graficos)
+   * [NewChart](https://github.com/saulogm/advpl-excel/wiki/method-NewChart) - Criar gráfico pelo atalho
+   * Métodos comuns (todos os tipos)
+     * [AddSerie](https://github.com/saulogm/advpl-excel/wiki/chart-AddSerie) - Adicionar série de dados
+     * [SetTitulo / SetLegenda / SetGrade](https://github.com/saulogm/advpl-excel/wiki/chart-SetTitulo) - Título, legenda e grade
+     * [Set3D](https://github.com/saulogm/advpl-excel/wiki/chart-Set3D) - Visualização 3D
+     * [Insert](https://github.com/saulogm/advpl-excel/wiki/chart-Insert) - Inserir na planilha
+   * Tipos de gráfico
+     * [ChartBar](https://github.com/saulogm/advpl-excel/wiki/chart-ChartBar) - Colunas e barras
+     * [ChartLine](https://github.com/saulogm/advpl-excel/wiki/chart-ChartLine) - Linhas
+     * [ChartPie](https://github.com/saulogm/advpl-excel/wiki/chart-ChartPie) - Pizza
+     * [ChartScatter](https://github.com/saulogm/advpl-excel/wiki/chart-ChartScatter) - Dispersão XY
+     * [ChartArea / ChartStock / ChartRadar](https://github.com/saulogm/advpl-excel/wiki/chart-ChartArea) - Área, Ações e Radar
+     * [ChartDoughnut / ChartOfPie](https://github.com/saulogm/advpl-excel/wiki/chart-ChartDoughnut) - Rosca e Pizza de Pizza
+     * [ChartBubble / ChartSurface](https://github.com/saulogm/advpl-excel/wiki/chart-ChartBubble) - Bolhas e Superfície
+     * [ChartCombo](https://github.com/saulogm/advpl-excel/wiki/chart-ChartCombo) - Combinação de gráficos
  * Tabela formatada
    * [AddTabela](https://github.com/saulogm/advpl-excel/wiki/method-AddTabela)
  * Preenchimento em massa (bulk)

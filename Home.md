@@ -2,8 +2,10 @@ Welcome to the advpl-excel wiki!
 
 Biblioteca para geração e leitura de arquivos Excel (xlsx) no Protheus, sem depender do Excel instalado no servidor.
 
-## Fonte (TLPP)
+## Fontes (TLPP)
 O fonte principal é o [src/custom.excel.tlpp](https://github.com/saulogm/advpl-excel/blob/master/src/custom.excel.tlpp), escrito em **TLPP** com o namespace `custom.excel`. A classe principal é a `Xlsx`:
+
+Os **gráficos** são implementados no fonte [src/custom.excel.chart.tlpp](https://github.com/saulogm/advpl-excel/blob/master/src/custom.excel.chart.tlpp), com namespace `custom.excel.chart`.
 
 ```advpl
 Local oExcel := custom.excel.Xlsx():New()
@@ -20,5 +22,6 @@ A classe legada `YExcel` continua funcionando: o fonte [src/YEXCEL.prw](https://
 * [Exemplo Ler xlsx](https://github.com/saulogm/advpl-excel/wiki/Exemplo-ler-planilha)
 * [Exemplo Preenchimento com Query/Alias](https://github.com/saulogm/advpl-excel/wiki/Exemplo-query-alias)
 * [Exemplo Preenchimento em massa (bulk)](https://github.com/saulogm/advpl-excel/wiki/Exemplo-bulk)
+* [Exemplo Gráficos](https://github.com/saulogm/advpl-excel/wiki/Exemplo-graficos)
 
 A lista completa de métodos está na barra lateral.
