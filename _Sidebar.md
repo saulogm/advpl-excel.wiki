@@ -39,7 +39,9 @@
    * [Borda](https://github.com/saulogm/advpl-excel/wiki/method-Borda)
    * [AddFmt](https://github.com/saulogm/advpl-excel/wiki/method-AddFmt)
    * [AddFmtNum](https://github.com/saulogm/advpl-excel/wiki/method-AddFmtNum)
-   * [FormatCond](https://github.com/saulogm/advpl-excel/wiki/method-FormatCond)
+   * [FormatCond / FormatCondDup / FormatCondTempo](https://github.com/saulogm/advpl-excel/wiki/method-FormatCond)
+   * [DataBar](https://github.com/saulogm/advpl-excel/wiki/method-DataBar) - Barra de dados
+   * [IconSet](https://github.com/saulogm/advpl-excel/wiki/method-IconSet) - Conjunto de ícones
    * [Cellprotection](https://github.com/saulogm/advpl-excel/wiki/method‐cellprotection)
  * Métodos Dimensões e Agrupamento
    * [AddTamCol](https://github.com/saulogm/advpl-excel/wiki/method-AddTamCol)

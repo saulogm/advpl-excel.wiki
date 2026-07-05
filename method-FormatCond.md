@@ -76,3 +76,89 @@ oExcel:Close()
 
 ### Obs
 Os estilos criados pelo ADDdxf pertencem ao arquivo (workbook) e podem ser reutilizados em outras planilhas (abas).
+
+***
+## Formatação condicional avançada
+
+Além do `FormatCond` (operadores/fórmula), a classe `Xlsx` tem métodos prontos para os tipos de formatação condicional mais usados do Excel: barra de dados, conjunto de ícones, duplicados/exclusivos e período temporal.
+
+| Método | Descrição |
+|--------|-----------|
+| [DataBar](https://github.com/saulogm/advpl-excel/wiki/method-DataBar) | Barra de dados proporcional ao valor da célula |
+| [IconSet](https://github.com/saulogm/advpl-excel/wiki/method-IconSet) | Conjunto de ícones (semáforo, setas, etc.) por faixa de valor |
+| FormatCondDup | Destaca valores duplicados ou exclusivos no intervalo (veja abaixo) |
+| FormatCondTempo | Destaca datas dentro de um período relativo a hoje (veja abaixo) |
+
+## FormatCondDup
+:FormatCondDup(cRefDe,cRefAte,nEstilo,lUnico)<br>
+Cria uma regra de formatação condicional para valores duplicados ou exclusivos (únicos) no intervalo
+
+### Parâmetros
+| Parâmetro | Tipo | Descrição | Obrigatório | Obs |
+|-----------|------|-----------|-------------|-----|
+| cRefDe | caractere | Referência inicial (ex: "E2") | X | |
+| cRefAte | caractere | Referência final (ex: "E7") | | |
+| nEstilo | numérico | Posição do estilo criado pelo [ADDdxf](https://github.com/saulogm/advpl-excel/wiki/method-FormatCond) (veja acima) | X | |
+| lUnico | lógico | .T. destaca valores exclusivos (uniqueValues) / .F. destaca duplicados (duplicateValues) | | Default .F. |
+
+### Retorno
+Nulo
+
+### Exemplo
+```advpl
+Local nCont
+Local aNome     := {"Ana","Bruno","Ana","Carlos","Bruno","Diego"}
+Local oExcel    := custom.excel.Xlsx():New(cNomeFile="TstYExcel",cTipo="A")
+Local oCorPre   := oExcel:Preenc("FF0000")  //Fundo vermelho
+Local oCorPre2  := oExcel:Preenc("00FF00")  //Fundo verde
+Local nPosVerm  := oExcel:ADDdxf(aCorPreenc=oCorPre)
+Local nPosVerd  := oExcel:ADDdxf(aCorPreenc=oCorPre2)
+oExcel:ADDPlan(cNome="FormatCondAvancada")
+oExcel:Pos(1,5):SetValue("Nome")
+For nCont:=1 to Len(aNome)
+	oExcel:Pos(nCont+1,5):SetValue(aNome[nCont])
+Next
+oExcel:FormatCondDup(cRefDe="E2",cRefAte="E7",nEstilo=nPosVerm,lUnico=.F.) //Duplicados em vermelho
+oExcel:FormatCondDup(cRefDe="E2",cRefAte="E7",nEstilo=nPosVerd,lUnico=.T.) //Exclusivos em verde
+oExcel:Save(GetTempPath())
+oExcel:OpenApp()
+oExcel:Close()
+```
+
+## FormatCondTempo
+:FormatCondTempo(cRefDe,cRefAte,nEstilo,cPeriodo)<br>
+Cria uma regra de formatação condicional por período temporal dinâmico (timePeriod), sempre relativo à data atual
+
+### Parâmetros
+| Parâmetro | Tipo | Descrição | Obrigatório | Obs |
+|-----------|------|-----------|-------------|-----|
+| cRefDe | caractere | Referência inicial (ex: "G2") | X | |
+| cRefAte | caractere | Referência final (ex: "G7") | | |
+| nEstilo | numérico | Posição do estilo criado pelo [ADDdxf](https://github.com/saulogm/advpl-excel/wiki/method-FormatCond) (veja acima) | X | |
+| cPeriodo | caractere | today, yesterday, tomorrow, last7Days, thisWeek, lastWeek, nextWeek, thisMonth, lastMonth, nextMonth | | Default "today" |
+
+### Retorno
+Nulo
+
+### Exemplo
+```advpl
+Local nCont
+Local oExcel   := custom.excel.Xlsx():New(cNomeFile="TstYExcel",cTipo="A")
+Local oCorPre3 := oExcel:Preenc("FFFF00")  //Fundo amarelo
+Local oCorPre2 := oExcel:Preenc("00FF00")  //Fundo verde
+Local nPosAmar := oExcel:ADDdxf(aCorPreenc=oCorPre3)
+Local nPosVerd := oExcel:ADDdxf(aCorPreenc=oCorPre2)
+oExcel:ADDPlan(cNome="FormatCondAvancada")
+oExcel:Pos(1,7):SetValue("Data")
+For nCont:=1 to 6
+	oExcel:Pos(nCont+1,7):SetValue(Date()-(nCont-1)*3)
+Next
+oExcel:FormatCondTempo(cRefDe="G2",cRefAte="G7",nEstilo=nPosAmar,cPeriodo="today")    //Hoje em amarelo
+oExcel:FormatCondTempo(cRefDe="G2",cRefAte="G7",nEstilo=nPosVerd,cPeriodo="thisWeek") //Esta semana em verde
+oExcel:Save(GetTempPath())
+oExcel:OpenApp()
+oExcel:Close()
+```
+
+### Obs
+A fórmula gerada usa a célula inicial (cRefDe) como âncora, no mesmo padrão criado pelo próprio Excel ao aplicar "Data de ocorrência" pela interface. Período inválido gera `UserException`.
