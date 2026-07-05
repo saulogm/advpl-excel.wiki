@@ -1,13 +1,16 @@
- * [Olá Mundo](https://github.com/saulogm/advpl-excel/wiki/Ol%C3%A1-Mundo)
+ * [Olá Mundo](https://github.com/saulogm/advpl-excel/wiki/Olá-Mundo)
  * [Exemplo Ler xlsx](https://github.com/saulogm/advpl-excel/wiki/Exemplo-ler-planilha)
- * Métodos 
-   * [New](https://github.com/saulogm/advpl-excel/wiki/method-new)
-   * [AddPlan](https://github.com/saulogm/advpl-excel/wiki/method-ADDPlan)
-   * [SetValue](https://github.com/saulogm/advpl-excel/wiki/method-setvalue)
-   * [GetValue](https://github.com/saulogm/advpl-excel/wiki/method-getvalue)
-   * [Save](https://github.com/saulogm/advpl-excel/wiki/method-Save)
-   * [OpenApp / Close](https://github.com/saulogm/advpl-excel/wiki/method-OpenApp)
-   * [SetsheetProtection](https://github.com/saulogm/advpl-excel/wiki/method‐setsheetprotection)
+ * Métodos Principais
+   * [New](https://github.com/saulogm/advpl-excel/wiki/method-new) - Construtor da classe
+   * [Open](https://github.com/saulogm/advpl-excel/wiki/method-Open) - Abrir planilha (senha opcional)
+   * [GetError](https://github.com/saulogm/advpl-excel/wiki/method-GetError) - Obter erro da última abertura
+   * [AddPlan](https://github.com/saulogm/advpl-excel/wiki/method-ADDPlan) - Adicionar planilha
+   * [SetValue](https://github.com/saulogm/advpl-excel/wiki/method-setvalue) - Definir valor da célula
+   * [GetValue](https://github.com/saulogm/advpl-excel/wiki/method-getvalue) - Obter valor da célula
+   * [Save](https://github.com/saulogm/advpl-excel/wiki/method-Save) - Salvar planilha
+   * [SetPassword](https://github.com/saulogm/advpl-excel/wiki/method-SetPassword) - Proteger com senha de abertura
+   * [OpenApp / Close](https://github.com/saulogm/advpl-excel/wiki/method-OpenApp) - Abrir no Excel / Fechar objeto
+   * [SetsheetProtection](https://github.com/saulogm/advpl-excel/wiki/method‐setsheetprotection) - Proteger planilha contra edição
  * Métodos Posicionamento e referência
    * [Pos](https://github.com/saulogm/advpl-excel/wiki/method-pos)
    * [PosR](https://github.com/saulogm/advpl-excel/wiki/method-posr)
@@ -85,7 +88,7 @@
    * [Alias2Tab](https://github.com/saulogm/advpl-excel/wiki/method-Alias2Tab) - Preenche o Excel baseado no alias
    * [NewFldTab](https://github.com/saulogm/advpl-excel/wiki/method-NewFldTab) - Altera definição de campos ou cria novo campo
    * [DefSubTotal](https://github.com/saulogm/advpl-excel/wiki/method-DefSubTotal) - Cria subtotal e agrupamento de subtotal
-   * [NewRuleLine](https://github.com/saulogm/advpl-excel/wiki/method-NewRuleLine) - Regra de formatação de linhas
+   * [NewRuleLine](https://github.com/saulogm/advpl-excel/wiki/method-NewRuleLine) - Regra de formação de linhas
 ***
  * Versão 1
    * [Cell](https://github.com/saulogm/advpl-excel/wiki/method-cell)
