@@ -1,8 +1,6 @@
 # NewChart
 :NewChart(cTipo)<br>
-Cria um objeto de gráfico vinculado ao Excel atual.  
-Atalho conveniente para os quatro tipos mais comuns de gráfico.  
-Para outros tipos, instancie a classe diretamente (veja [Gráficos](https://github.com/saulogm/advpl-excel/wiki/Graficos)).
+Cria um objeto de gráfico de qualquer tipo suportado pela biblioteca, já vinculado ao Excel atual.
 
 Fonte: `src/custom.excel.tlpp` — Método da classe `Xlsx`.
 
@@ -12,50 +10,69 @@ Fonte: `src/custom.excel.tlpp` — Método da classe `Xlsx`.
 |-----------|------|-----------|-------------|-----|
 | cTipo | caractere | Tipo do gráfico (tabela abaixo) | | Default `"col"` |
 
-### Tipos disponíveis via NewChart
-| cTipo | Classe criada | Descrição |
-|-------|--------------|-----------|
-| `"col"` | `ChartBar` com `SetDirecao("col")` | Colunas verticais agrupadas |
-| `"bar"` | `ChartBar` com `SetDirecao("bar")` | Barras horizontais agrupadas |
-| `"line"` | `ChartLine` | Linhas |
-| `"pie"` | `ChartPie` | Pizza |
-| `"scatter"` | `ChartScatter` | Dispersão XY |
+### Tipos e atalhos disponíveis no `cTipo`
+| cTipo (Atalhos) | Classe criada | Descrição |
+|-----------------|--------------|-----------|
+| `"col"` | `ChartBar` | Colunas verticais agrupadas |
+| `"bar"` | `ChartBar` | Barras horizontais agrupadas |
+| `"line"` | `ChartLine` | Gráfico de linhas |
+| `"pie"` | `ChartPie` | Gráfico de pizza |
+| `"scatter"` | `ChartScatter` | Gráfico de dispersão XY |
+| `"area"` | `ChartArea` | Gráfico de área |
+| `"stock"` ou `"acoes"` | `ChartStock` | Gráfico de ações |
+| `"radar"` | `ChartRadar` | Gráfico de radar (aranha) |
+| `"doughnut"` ou `"rosca"` | `ChartDoughnut` | Gráfico de rosca |
+| `"bubble"` ou `"bolhas"` | `ChartBubble` | Gráfico de bolhas |
+| `"ofpie"` | `ChartOfPie` | Gráfico de pizza de pizza |
+| `"surface"` ou `"superficie"` | `ChartSurface` | Gráfico de superfície 3D |
+| `"combo"` | `ChartCombo` | Combinação de múltiplos gráficos |
 
 ### Retorno
-Objeto — instância do gráfico (`custom.excel.chart.Chart`)
+Objeto — instância da classe de gráfico correspondente (herdada de `custom.excel.chart.Chart`)
 
 ***
 ### Exemplos
 
-**Gráfico de colunas agrupadas:**
+**Gráfico de colunas 3D:**
 ```advpl
-Local oExcel := custom.excel.Xlsx():New(cNomeFile = "Relatorio", cTipo = "A")
+Local oExcel := custom.excel.Xlsx():New("Graficos3D")
 oExcel:ADDPlan(cNome = "Dados")
-oExcel:Pos(1,1):SetValue("Jan") ; oExcel:Pos(1,2):SetValue(100)
-oExcel:Pos(2,1):SetValue("Fev") ; oExcel:Pos(2,2):SetValue(120)
-oExcel:Pos(3,1):SetValue("Mar") ; oExcel:Pos(3,2):SetValue(90)
+
+// ... preencher dados ...
 
 Local oGraf := oExcel:NewChart("col")
-oGraf:SetTitulo("Vendas Mensais")
-oGraf:AddSerie("Vendas", "Dados!$B$1:$B$3", "Dados!$A$1:$A$3")
-oGraf:Insert(nLinha = 1, nColuna = 4, nLinha2 = 16, nColuna2 = 12)
-
-oExcel:Save(GetTempPath())
-oExcel:OpenApp()
-oExcel:Destroy()
-```
-
-**Gráfico de pizza com rótulos:**
-```advpl
-Local oGraf := oExcel:NewChart("pie")
-oGraf:SetTitulo("Participação por Região")
-oGraf:SetRotulos(lExibir = .T., lPercentual = .T.)
-oGraf:AddSerie("Regiões", "Dados!$B$2:$B$7", "Dados!$A$2:$A$7")
+oGraf:Set3D(.T.)
+oGraf:SetTitulo("Vendas 3D")
+oGraf:AddSerie("Sudeste", "Dados!$B$2:$B$7", "Dados!$A$2:$A$7")
 oGraf:Insert(1, 9, 16, 17)
 ```
 
-### Obs
-Para tipos avançados (Área, Radar, Rosca, Bolhas, Superfície, Combinação), instancie a classe diretamente:
+**Gráfico de Rosca com furo personalizado:**
 ```advpl
-Local oGraf := custom.excel.chart.ChartDoughnut():New(oExcel)
+Local oGraf := oExcel:NewChart("rosca")
+oGraf:SetFuro(60) // Furo de 60%
+oGraf:SetTitulo("Participação")
+oGraf:SetRotulos(.T.)
+oGraf:AddSerie("Total", "Dados!$B$2:$B$7", "Dados!$A$2:$A$7")
+oGraf:Insert(1, 9, 16, 17)
 ```
+
+**Gráfico Combinado (Combo):**
+```advpl
+Local oCombo := oExcel:NewChart("combo")
+oCombo:SetTitulo("Vendas x Margem")
+
+// Criar membros usando New(Nil)
+Local oCol := custom.excel.chart.ChartBar():New(Nil)
+oCol:AddSerie("Vendas", "Dados!$B$2:$B$7", "Dados!$A$2:$A$7")
+
+Local oLin := custom.excel.chart.ChartLine():New(Nil)
+oLin:AddSerie("Margem", "Dados!$C$2:$C$7", "Dados!$A$2:$A$7")
+
+oCombo:AddChart(oCol)
+oCombo:AddChart(oLin, lEixoSecundario = .T.) // Margem no eixo secundário (direita)
+oCombo:Insert(1, 9, 16, 17)
+```
+
+### Obs
+Os gráficos criados via `NewChart` são automaticamente associados à planilha atual e adicionados ao array de limpeza interno (`aCleanObj`) do Excel, sendo liberados no método `Destroy()`.

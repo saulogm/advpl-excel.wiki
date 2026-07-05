@@ -1,7 +1,12 @@
 # Exemplo — Gráficos
 
-Exemplo completo com os **5 tipos principais** de gráfico gerados em uma única planilha.  
+Exemplo completo de geração de todos os tipos de gráfico suportados pela biblioteca, divididos em três casos de teste.  
 Fonte: [`exemplo/custom.excel.grafico.teste.tlpp`](https://github.com/saulogm/advpl-excel/blob/master/exemplo/custom.excel.grafico.teste.tlpp)
+
+---
+
+## 1. Teste de Gráficos Básicos (tstGrafico)
+Gera uma planilha com dados de vendas por região e de dispersão (temperatura x sorvetes), inserindo 5 gráficos (colunas agrupadas, barras empilhadas, linhas com marcadores, pizza e dispersão XY).
 
 ```advpl
 #include "tlpp-core.th"
@@ -9,106 +14,345 @@ Fonte: [`exemplo/custom.excel.grafico.teste.tlpp`](https://github.com/saulogm/ad
 Namespace custom.excel.teste
 
 User Function tstGrafico()
-    Local oExcel  As Object
-    Local oGraf   As Object
-    Local oSerie  As Object
-    Local nCont   As Numeric
-    Local aMeses    := {"Jan","Fev","Mar","Abr","Mai","Jun"}
-    Local aSudeste  := {100,120,90,140,160,150}
-    Local aSul      := {80,70,95,85,110,105}
-    Local aNordeste := {60,75,70,90,95,120}
-    Local aTemp     := {18,20,22,24,26,28,30,32,34,36}
-    Local aSorvete  := {12,15,20,26,30,38,45,50,58,65}
+	Local oExcel As Object
+	Local oGraf As Object
+	Local oSerie As Object
+	Local nCont As Numeric
+	Local aMeses As Array
+	Local aSudeste As Array
+	Local aSul As Array
+	Local aNordeste As Array
+	Local aTemp As Array
+	Local aSorvete As Array
 
-    RpcSetEnv("99","01") // Ajustar empresa/filial do ambiente
+	RpcSetEnv("99","01")	//Ajustar empresa/filial do ambiente
 
-    oExcel := custom.excel.Xlsx():New(cNomeFile = "TstGrafico", cTipo = "A")
-    oExcel:ADDPlan(cNome = "Dados")
+	//Dados de exemplo - vendas por região
+	aMeses		:= {"Jan","Fev","Mar","Abr","Mai","Jun"}
+	aSudeste	:= {100,120,90,140,160,150}
+	aSul		:= {80,70,95,85,110,105}
+	aNordeste	:= {60,75,70,90,95,120}
+	//Dados de exemplo - dispersão (temperatura x venda de sorvete)
+	aTemp		:= {18,20,22,24,26,28,30,32,34,36}
+	aSorvete	:= {12,15,20,26,30,38,45,50,58,65}
 
-    // Linha 1 — cabeçalhos
-    oExcel:Pos(1,1):SetValue("Mês")        ; oExcel:Pos(1,2):SetValue("Sudeste")
-    oExcel:Pos(1,3):SetValue("Sul")        ; oExcel:Pos(1,4):SetValue("Nordeste")
-    oExcel:Pos(1,6):SetValue("Temperatura"); oExcel:Pos(1,7):SetValue("Sorvetes")
+	oExcel	:= custom.excel.Xlsx():New(cNomeFile = "TstGrafico", cTipo = "A")
+	oExcel:ADDPlan(cNome = "Dados")
 
-    // Linhas 2-11 — dados
-    For nCont := 1 to Len(aTemp)
-        If nCont <= Len(aMeses)
-            oExcel:Pos(nCont+1,1):SetValue(aMeses[nCont])
-            oExcel:Pos(nCont+1,2):SetValue(aSudeste[nCont])
-            oExcel:Pos(nCont+1,3):SetValue(aSul[nCont])
-            oExcel:Pos(nCont+1,4):SetValue(aNordeste[nCont])
-        EndIf
-        oExcel:Pos(nCont+1,6):SetValue(aTemp[nCont])
-        oExcel:Pos(nCont+1,7):SetValue(aSorvete[nCont])
-    Next
+	//Preenchimento com Pos():SetValue(), linhas e colunas sempre em ordem sequencial
+	//Linha 1 - cabeçalhos das duas tabelas (A1:D1 e F1:G1)
+	oExcel:Pos(1,1):SetValue("Mês")
+	oExcel:Pos(1,2):SetValue("Sudeste")
+	oExcel:Pos(1,3):SetValue("Sul")
+	oExcel:Pos(1,4):SetValue("Nordeste")
+	oExcel:Pos(1,6):SetValue("Temperatura")
+	oExcel:Pos(1,7):SetValue("Sorvetes")
+	//Linhas 2 a 11 - vendas por região (A2:D7) e dispersão (F2:G11)
+	For nCont:=1 to Len(aTemp)
+		If nCont<=Len(aMeses)
+			oExcel:Pos(nCont+1,1):SetValue(aMeses[nCont])
+			oExcel:Pos(nCont+1,2):SetValue(aSudeste[nCont])
+			oExcel:Pos(nCont+1,3):SetValue(aSul[nCont])
+			oExcel:Pos(nCont+1,4):SetValue(aNordeste[nCont])
+		Endif
+		oExcel:Pos(nCont+1,6):SetValue(aTemp[nCont])
+		oExcel:Pos(nCont+1,7):SetValue(aSorvete[nCont])
+	Next
 
-    // ------------------------------------------------------------------
-    // GRÁFICO 1 — Colunas Agrupadas
-    // ------------------------------------------------------------------
-    oGraf := oExcel:NewChart("col")
-    oGraf:SetTitulo("Vendas por Região - Colunas")
-    oGraf:AddSerie("Sudeste" , "Dados!$B$2:$B$7", "Dados!$A$2:$A$7", aSudeste , aMeses)
-    oGraf:AddSerie("Sul"     , "Dados!$C$2:$C$7", "Dados!$A$2:$A$7", aSul     , aMeses)
-    oGraf:AddSerie("Nordeste", "Dados!$D$2:$D$7", "Dados!$A$2:$A$7", aNordeste, aMeses)
-    oGraf:Insert(nLinha = 1, nColuna = 9, nLinha2 = 16, nColuna2 = 17)
+	//----------------------------------------------------------------------
+	//GRÁFICO DE COLUNAS AGRUPADAS
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("col")
+	oGraf:SetTitulo("Vendas por Região - Colunas")
+	oGraf:AddSerie(cNome = "Sudeste"	, cRefVal = "Dados!$B$2:$B$7", cRefCat = "Dados!$A$2:$A$7", aVal = aSudeste	, aCat = aMeses)
+	oGraf:AddSerie(cNome = "Sul"		, cRefVal = "Dados!$C$2:$C$7", cRefCat = "Dados!$A$2:$A$7", aVal = aSul		, aCat = aMeses)
+	oGraf:AddSerie(cNome = "Nordeste"	, cRefVal = "Dados!$D$2:$D$7", cRefCat = "Dados!$A$2:$A$7", aVal = aNordeste, aCat = aMeses)
+	oGraf:Insert(nLinha = 1, nColuna = 9, nLinha2 = 16, nColuna2 = 17)
 
-    // ------------------------------------------------------------------
-    // GRÁFICO 2 — Barras Horizontais Empilhadas
-    // ------------------------------------------------------------------
-    oGraf := oExcel:NewChart("bar")
-    oGraf:SetAgrupamento("stacked")
-    oGraf:SetTitulo("Vendas por Região - Empilhado")
-    oGraf:SetLegenda(lExibir = .T., cPosicao = "b")
-    oGraf:AddSerie("Sudeste" , "Dados!$B$2:$B$7", "Dados!$A$2:$A$7", cCor = "FF4F81BD")
-    oGraf:AddSerie("Sul"     , "Dados!$C$2:$C$7", "Dados!$A$2:$A$7", cCor = "FFC0504D")
-    oGraf:AddSerie("Nordeste", "Dados!$D$2:$D$7", "Dados!$A$2:$A$7", cCor = "FF9BBB59")
-    oGraf:Insert(nLinha = 18, nColuna = 9, nLinha2 = 33, nColuna2 = 17)
+	//----------------------------------------------------------------------
+	//GRÁFICO DE BARRAS HORIZONTAIS EMPILHADAS
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("bar")
+	oGraf:SetAgrupamento("stacked")
+	oGraf:SetTitulo("Vendas por Região - Empilhado")
+	oGraf:SetLegenda(lExibir = .T., cPosicao = "b")	//Legenda no rodapé
+	oGraf:AddSerie(cNome = "Sudeste"	, cRefVal = "Dados!$B$2:$B$7", cRefCat = "Dados!$A$2:$A$7", cCor = "FF4F81BD")
+	oGraf:AddSerie(cNome = "Sul"		, cRefVal = "Dados!$C$2:$C$7", cRefCat = "Dados!$A$2:$A$7", cCor = "FFC0504D")
+	oGraf:AddSerie(cNome = "Nordeste"	, cRefVal = "Dados!$D$2:$D$7", cRefCat = "Dados!$A$2:$A$7", cCor = "FF9BBB59")
+	oGraf:Insert(nLinha = 18, nColuna = 9, nLinha2 = 33, nColuna2 = 17)
 
-    // ------------------------------------------------------------------
-    // GRÁFICO 3 — Linhas com Marcadores (suavização individual)
-    // ------------------------------------------------------------------
-    oGraf := oExcel:NewChart("line")
-    oGraf:SetTitulo("Evolução Mensal - Linhas")
-    oGraf:SetMarcador(.T.)
-    oGraf:AddSerie("Sudeste", "Dados!$B$2:$B$7", "Dados!$A$2:$A$7")
-    oGraf:AddSerie("Sul",     "Dados!$C$2:$C$7", "Dados!$A$2:$A$7")
-    oSerie := oGraf:AddSerie("Nordeste", "Dados!$D$2:$D$7", "Dados!$A$2:$A$7")
-    oSerie:SetSuavizar(.T.)  // Apenas Nordeste suavizada
-    oGraf:Insert(nLinha = 1, nColuna = 19, nLinha2 = 16, nColuna2 = 27)
+	//----------------------------------------------------------------------
+	//GRÁFICO DE LINHAS COM MARCADORES
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("line")
+	oGraf:SetTitulo("Evolução Mensal - Linhas")
+	oGraf:SetMarcador(.T.)
+	oGraf:AddSerie(cNome = "Sudeste"	, cRefVal = "Dados!$B$2:$B$7", cRefCat = "Dados!$A$2:$A$7")
+	oGraf:AddSerie(cNome = "Sul"		, cRefVal = "Dados!$C$2:$C$7", cRefCat = "Dados!$A$2:$A$7")
+	oSerie	:= oGraf:AddSerie(cNome = "Nordeste", cRefVal = "Dados!$D$2:$D$7", cRefCat = "Dados!$A$2:$A$7")
+	oSerie:SetSuavizar(.T.)	//Apenas esta série com linha suavizada
+	oGraf:Insert(nLinha = 1, nColuna = 19, nLinha2 = 16, nColuna2 = 27)
 
-    // ------------------------------------------------------------------
-    // GRÁFICO 4 — Pizza com Rótulos de Percentual
-    // ------------------------------------------------------------------
-    oGraf := oExcel:NewChart("pie")
-    oGraf:SetTitulo("Participação Mensal - Sudeste")
-    oGraf:SetRotulos(lExibir = .T., lPercentual = .T., lCategoria = .F.)
-    oGraf:AddSerie("Sudeste", "Dados!$B$2:$B$7", "Dados!$A$2:$A$7", aSudeste, aMeses)
-    oGraf:Insert(nLinha = 18, nColuna = 19, nLinha2 = 33, nColuna2 = 27)
+	//----------------------------------------------------------------------
+	//GRÁFICO DE PIZZA COM RÓTULOS
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("pie")
+	oGraf:SetTitulo("Participação Mensal - Sudeste")
+	oGraf:SetRotulos(lExibir = .T., lPercentual = .T., lCategoria = .F.)
+	oGraf:AddSerie(cNome = "Sudeste", cRefVal = "Dados!$B$2:$B$7", cRefCat = "Dados!$A$2:$A$7", aVal = aSudeste, aCat = aMeses)
+	oGraf:Insert(nLinha = 18, nColuna = 19, nLinha2 = 33, nColuna2 = 27)
 
-    // ------------------------------------------------------------------
-    // GRÁFICO 5 — Dispersão XY (instância direta)
-    // ------------------------------------------------------------------
-    oGraf := custom.excel.chart.ChartScatter():New(oExcel)
-    oGraf:SetEstilo("marker")
-    oGraf:SetTitulo("Temperatura x Venda de Sorvetes")
-    oGraf:SetLegenda(.F.)
-    oSerie := oGraf:AddSerie("Sorvetes")
-    oSerie:SetXY("Dados!$F$2:$F$11", "Dados!$G$2:$G$11", aTemp, aSorvete)
-    oGraf:Insert(nLinha = 35, nColuna = 9, nLinha2 = 50, nColuna2 = 17)
+	//----------------------------------------------------------------------
+	//GRÁFICO DE DISPERSÃO
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("scatter")
+	oGraf:SetEstilo("marker")	//Somente pontos
+	oGraf:SetTitulo("Temperatura x Venda de Sorvetes")
+	oGraf:SetLegenda(lExibir = .F.)
+	oSerie	:= oGraf:AddSerie(cNome = "Sorvetes")
+	oSerie:SetXY(cRefX = "Dados!$F$2:$F$11", cRefY = "Dados!$G$2:$G$11", aX = aTemp, aY = aSorvete)
+	oGraf:Insert(nLinha = 35, nColuna = 9, nLinha2 = 50, nColuna2 = 17)
 
-    // Gera, abre e libera
-    oExcel:Save(GetTempPath())
-    oExcel:OpenApp()
-    oExcel:Destroy()
+	//Gera o arquivo, abre no aplicativo e libera os objetos
+	oExcel:Save(GetTempPath())
+	oExcel:OpenApp()
+	oExcel:Destroy()
 Return
 ```
 
-***
-## Resultado esperado
-A planilha **Dados** conterá:
-- Tabela com dados de vendas (colunas A–D) e dispersão (colunas F–G)
-- **Gráfico 1** (I1:Q16): Colunas agrupadas com 3 séries
-- **Gráfico 2** (I18:Q33): Barras horizontais empilhadas coloridas
-- **Gráfico 3** (S1:AA16): Linhas com marcadores, 3ª série suavizada
-- **Gráfico 4** (S18:AA33): Pizza com percentuais
-- **Gráfico 5** (I35:Q50): Dispersão de pontos (temperatura × sorvetes)
+---
+
+## 2. Teste de Gráficos Avançados (tstGrafico2)
+Gera gráficos de área empilhada, colunas 3D, pizza 3D, ações (stock), radar preenchido, rosca, bolhas, pizza de pizza (ofpie) e superfície 3D.
+
+```advpl
+User Function tstGrafico2()
+	Local oExcel As Object
+	Local oGraf As Object
+	Local oSerie As Object
+	Local nCont As Numeric
+	Local aMeses As Array
+	Local aSudeste As Array
+	Local aSul As Array
+	Local aNordeste As Array
+	Local aAbertura As Array
+	Local aMaxima As Array
+	Local aMinima As Array
+	Local aFecha As Array
+	Local aX As Array
+	Local aY As Array
+	Local aTam As Array
+
+	RpcSetEnv("99","01")	//Ajustar empresa/filial do ambiente
+
+	//Dados de exemplo - vendas por região
+	aMeses		:= {"Jan","Fev","Mar","Abr","Mai","Jun"}
+	aSudeste	:= {100,120,90,140,160,150}
+	aSul		:= {80,70,95,85,110,105}
+	aNordeste	:= {60,75,70,90,95,120}
+	//Dados de exemplo - cotações para o gráfico de ações (OHLC)
+	aAbertura	:= {50,53,51,55,58,57}
+	aMaxima		:= {55,56,56,60,61,60}
+	aMinima		:= {48,50,49,53,55,54}
+	aFecha		:= {53,51,55,58,57,59}
+	//Dados de exemplo - bolhas (X, Y e tamanho)
+	aX			:= {10,20,30,40,50,60}
+	aY			:= {30,45,25,60,40,70}
+	aTam		:= {5,10,7,15,9,12}
+
+	oExcel	:= custom.excel.Xlsx():New(cNomeFile = "TstGrafico2", cTipo = "A")
+	oExcel:ADDPlan(cNome = "Dados")
+
+	//Preenchimento com Pos():SetValue(), linhas e colunas sempre em ordem sequencial
+	//Linha 1 - cabeçalhos das três tabelas (A1:D1, F1:J1 e L1:N1)
+	oExcel:Pos(1,1):SetValue("Mês")
+	oExcel:Pos(1,2):SetValue("Sudeste")
+	oExcel:Pos(1,3):SetValue("Sul")
+	oExcel:Pos(1,4):SetValue("Nordeste")
+	oExcel:Pos(1,6):SetValue("Dia")
+	oExcel:Pos(1,7):SetValue("Abertura")
+	oExcel:Pos(1,8):SetValue("Mxima")
+	oExcel:Pos(1,9):SetValue("Mnima")
+	oExcel:Pos(1,10):SetValue("Fechamento")
+	oExcel:Pos(1,12):SetValue("X")
+	oExcel:Pos(1,13):SetValue("Y")
+	oExcel:Pos(1,14):SetValue("Tamanho")
+	//Linhas 2 a 7 - dados das três tabelas
+	For nCont:=1 to Len(aMeses)
+		oExcel:Pos(nCont+1,1):SetValue(aMeses[nCont])
+		oExcel:Pos(nCont+1,2):SetValue(aSudeste[nCont])
+		oExcel:Pos(nCont+1,3):SetValue(aSul[nCont])
+		oExcel:Pos(nCont+1,4):SetValue(aNordeste[nCont])
+		oExcel:Pos(nCont+1,6):SetValue(nCont)
+		oExcel:Pos(nCont+1,7):SetValue(aAbertura[nCont])
+		oExcel:Pos(nCont+1,8):SetValue(aMaxima[nCont])
+		oExcel:Pos(nCont+1,9):SetValue(aMinima[nCont])
+		oExcel:Pos(nCont+1,10):SetValue(aFecha[nCont])
+		oExcel:Pos(nCont+1,12):SetValue(aX[nCont])
+		oExcel:Pos(nCont+1,13):SetValue(aY[nCont])
+		oExcel:Pos(nCont+1,14):SetValue(aTam[nCont])
+	Next
+
+	//----------------------------------------------------------------------
+	//GRÁFICO DE ÁREA EMPILHADA
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("area")
+	oGraf:SetAgrupamento("stacked")
+	oGraf:SetTitulo("Vendas por Região - rea Empilhada")
+	oGraf:AddSerie(cNome = "Sudeste"	, cRefVal = "Dados!$B$2:$B$7", cRefCat = "Dados!$A$2:$A$7", aVal = aSudeste	, aCat = aMeses)
+	oGraf:AddSerie(cNome = "Sul"		, cRefVal = "Dados!$C$2:$C$7", cRefCat = "Dados!$A$2:$A$7", aVal = aSul		, aCat = aMeses)
+	oGraf:AddSerie(cNome = "Nordeste"	, cRefVal = "Dados!$D$2:$D$7", cRefCat = "Dados!$A$2:$A$7", aVal = aNordeste, aCat = aMeses)
+	oGraf:Insert(nLinha = 9, nColuna = 1, nLinha2 = 24, nColuna2 = 9)
+
+	//----------------------------------------------------------------------
+	//GRÁFICO DE COLUNAS 3D
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("col")
+	oGraf:Set3D(.T.)	//Rotações padrão (X=15, Y=20)
+	oGraf:SetTitulo("Vendas por Região - Colunas 3D")
+	oGraf:AddSerie(cNome = "Sudeste"	, cRefVal = "Dados!$B$2:$B$7", cRefCat = "Dados!$A$2:$A$7")
+	oGraf:AddSerie(cNome = "Sul"		, cRefVal = "Dados!$C$2:$C$7", cRefCat = "Dados!$A$2:$A$7")
+	oGraf:AddSerie(cNome = "Nordeste"	, cRefVal = "Dados!$D$2:$D$7", cRefCat = "Dados!$A$2:$A$7")
+	oGraf:Insert(nLinha = 9, nColuna = 11, nLinha2 = 24, nColuna2 = 19)
+
+	//----------------------------------------------------------------------
+	//GRÁFICO DE PIZZA 3D
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("pie")
+	oGraf:Set3D(lAtivo = .T., nRotX = 30)
+	oGraf:SetTitulo("Participação Mensal - Pizza 3D")
+	oGraf:SetRotulos(lExibir = .T., lPercentual = .T.)
+	oGraf:AddSerie(cNome = "Sudeste", cRefVal = "Dados!$B$2:$B$7", cRefCat = "Dados!$A$2:$A$7", aVal = aSudeste, aCat = aMeses)
+	oGraf:Insert(nLinha = 26, nColuna = 1, nLinha2 = 41, nColuna2 = 9)
+
+	//----------------------------------------------------------------------
+	//GRÁFICO DE AÇÕES (OHLC)
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("stock")
+	oGraf:SetTitulo("Cotações - Ações")
+	oGraf:AddSerie(cNome = "Abertura"	, cRefVal = "Dados!$G$2:$G$7", cRefCat = "Dados!$F$2:$F$7", aVal = aAbertura)
+	oGraf:AddSerie(cNome = "Máxima"		, cRefVal = "Dados!$H$2:$H$7", cRefCat = "Dados!$F$2:$F$7", aVal = aMaxima)
+	oGraf:AddSerie(cNome = "Mínima"		, cRefVal = "Dados!$I$2:$I$7", cRefCat = "Dados!$F$2:$F$7", aVal = aMinima)
+	oGraf:AddSerie(cNome = "Fechamento"	, cRefVal = "Dados!$J$2:$J$7", cRefCat = "Dados!$F$2:$F$7", aVal = aFecha)
+	oGraf:Insert(nLinha = 26, nColuna = 11, nLinha2 = 41, nColuna2 = 19)
+
+	//----------------------------------------------------------------------
+	//GRÁFICO DE RADAR PREENCHIDO
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("radar")
+	oGraf:SetEstilo("filled")
+	oGraf:SetTitulo("Comparativo Regional - Radar")
+	oGraf:AddSerie(cNome = "Sudeste"	, cRefVal = "Dados!$B$2:$B$7", cRefCat = "Dados!$A$2:$A$7")
+	oGraf:AddSerie(cNome = "Sul"		, cRefVal = "Dados!$C$2:$C$7", cRefCat = "Dados!$A$2:$A$7")
+	oGraf:Insert(nLinha = 43, nColuna = 1, nLinha2 = 58, nColuna2 = 9)
+
+	//----------------------------------------------------------------------
+	//GRÁFICO DE ROSCA
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("rosca")
+	oGraf:SetFuro(60)
+	oGraf:SetTitulo("Participação Mensal - Rosca")
+	oGraf:SetRotulos(lExibir = .T., lPercentual = .T.)
+	oGraf:AddSerie(cNome = "Sudeste", cRefVal = "Dados!$B$2:$B$7", cRefCat = "Dados!$A$2:$A$7", aVal = aSudeste, aCat = aMeses)
+	oGraf:Insert(nLinha = 43, nColuna = 11, nLinha2 = 58, nColuna2 = 19)
+
+	//----------------------------------------------------------------------
+	//GRÁFICO DE BOLHAS
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("bolhas")
+	oGraf:SetTitulo("Análise - Bolhas")
+	oGraf:SetLegenda(lExibir = .F.)
+	oSerie	:= oGraf:AddSerie(cNome = "Indicador")
+	oSerie:SetXY(cRefX = "Dados!$L$2:$L$7", cRefY = "Dados!$M$2:$M$7", aX = aX, aY = aY)
+	oSerie:SetTamanho(cRefTam = "Dados!$N$2:$N$7", aTam = aTam)
+	oGraf:Insert(nLinha = 60, nColuna = 1, nLinha2 = 75, nColuna2 = 9)
+
+	//----------------------------------------------------------------------
+	//GRÁFICO DE PIZZA DE PIZZA (ofpie)
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("ofpie")
+	oGraf:SetTipo("pie")
+	oGraf:SetDivisao(cTipo = "pos", nValor = 2)
+	oGraf:SetTitulo("Participação Mensal - Pizza de Pizza")
+	oGraf:AddSerie(cNome = "Sudeste", cRefVal = "Dados!$B$2:$B$7", cRefCat = "Dados!$A$2:$A$7", aVal = aSudeste, aCat = aMeses)
+	oGraf:Insert(nLinha = 60, nColuna = 11, nLinha2 = 75, nColuna2 = 19)
+
+	//----------------------------------------------------------------------
+	//GRÁFICO DE SUPERFÍCIE 3D
+	//----------------------------------------------------------------------
+	oGraf	:= oExcel:NewChart("superficie")
+	oGraf:Set3D(.T.)
+	oGraf:SetTitulo("Vendas por Região - Superfície 3D")
+	oGraf:AddSerie(cNome = "Sudeste"	, cRefVal = "Dados!$B$2:$B$7", cRefCat = "Dados!$A$2:$A$7")
+	oGraf:AddSerie(cNome = "Sul"		, cRefVal = "Dados!$C$2:$C$7", cRefCat = "Dados!$A$2:$A$7")
+	oGraf:AddSerie(cNome = "Nordeste"	, cRefVal = "Dados!$D$2:$D$7", cRefCat = "Dados!$A$2:$A$7")
+	oGraf:Insert(nLinha = 77, nColuna = 1, nLinha2 = 92, nColuna2 = 9)
+
+	//Gera o arquivo, abre no aplicativo e libera os objetos
+	oExcel:Save(GetTempPath())
+	oExcel:OpenApp()
+	oExcel:Destroy()
+Return
+```
+
+---
+
+## 3. Teste de Combinação de Gráficos (tstGraficoComb)
+Demonstra o gráfico do tipo `"combo"`, inserindo colunas no eixo principal de valores e linhas no eixo secundário (à direita).
+
+```advpl
+User Function tstGraficoComb()
+	Local oExcel As Object
+	Local oCombo As Object
+	Local oCol As Object
+	Local oLin As Object
+	Local nCont As Numeric
+	Local aMeses As Array
+	Local aVendas As Array
+	Local aMargem As Array
+
+	RpcSetEnv("99","01")	//Ajustar empresa/filial do ambiente
+
+	//Dados de exemplo - vendas e margem mensal
+	aMeses	:= {"Jan","Fev","Mar","Abr","Mai","Jun"}
+	aVendas	:= {100,120,90,140,160,150}
+	aMargem	:= {0.15,0.18,0.12,0.20,0.22,0.19}
+
+	oExcel	:= custom.excel.Xlsx():New(cNomeFile = "TstGraficoComb", cTipo = "A")
+	oExcel:ADDPlan(cNome = "Dados")
+
+	//Preenchimento com Pos():SetValue(), linhas e colunas sempre em ordem sequencial
+	oExcel:Pos(1,1):SetValue("Mês")
+	oExcel:Pos(1,2):SetValue("Vendas")
+	oExcel:Pos(1,3):SetValue("Margem")
+	For nCont:=1 to Len(aMeses)
+		oExcel:Pos(nCont+1,1):SetValue(aMeses[nCont])
+		oExcel:Pos(nCont+1,2):SetValue(aVendas[nCont])
+		oExcel:Pos(nCont+1,3):SetValue(aMargem[nCont])
+	Next
+
+	//----------------------------------------------------------------------
+	//COMBINAÇÃO: COLUNAS (VENDAS) + LINHA (MARGEM NO EIXO SECUNDÁRIO)
+	//----------------------------------------------------------------------
+	oCombo	:= oExcel:NewChart("combo")
+	oCombo:SetTitulo("Vendas x Margem")
+	oCombo:SetLegenda(lExibir = .T., cPosicao = "b")
+
+	//Gráfico membro: colunas de vendas (eixo primário)
+	oCol	:= custom.excel.chart.ChartBar():New(oExcel)
+	oCol:AddSerie(cNome = "Vendas", cRefVal = "Dados!$B$2:$B$7", cRefCat = "Dados!$A$2:$A$7", aVal = aVendas, aCat = aMeses, cCor = "FF4F81BD")
+
+	//Gráfico membro: linha de margem (eixo secundário à direita)
+	oLin	:= custom.excel.chart.ChartLine():New(oExcel)
+	oLin:AddSerie(cNome = "Margem", cRefVal = "Dados!$C$2:$C$7", cRefCat = "Dados!$A$2:$A$7", aVal = aMargem, aCat = aMeses, cCor = "FFC0504D")
+
+	oCombo:AddChart(oCol)
+	oCombo:AddChart(oChart = oLin, lEixoSecundario = .T.)
+	oCombo:Insert(nLinha = 9, nColuna = 1, nLinha2 = 24, nColuna2 = 9)
+
+	//Gera o arquivo, abre no aplicativo e libera os objetos
+	oExcel:Save(GetTempPath())
+	oExcel:OpenApp()
+	oExcel:Destroy()
+Return
+```

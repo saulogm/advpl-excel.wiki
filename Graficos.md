@@ -7,22 +7,25 @@ O fonte com as classes de gráfico é o [`src/custom.excel.chart.tlpp`](https://
 
 ---
 
-## Tipos de gráfico suportados
+## Tipos de gráfico e atalhos
 
-| Classe | Atalho `NewChart` | Descrição |
-|--------|------------------|-----------|
-| `ChartBar` | `"col"` ou `"bar"` | Colunas verticais ou barras horizontais |
-| `ChartLine` | `"line"` | Linhas, com ou sem marcadores |
-| `ChartPie` | `"pie"` | Pizza, com rótulos e explosão de fatias |
-| `ChartScatter` | `"scatter"` | Dispersão XY — vários estilos |
-| `ChartArea` | instância direta | Área / área empilhada |
-| `ChartStock` | instância direta | Ações (High-Low-Close) |
-| `ChartRadar` | instância direta | Radar / aranha |
-| `ChartDoughnut` | instância direta | Rosca (herda de ChartPie) |
-| `ChartOfPie` | instância direta | Pizza de pizza / barra de pizza |
-| `ChartBubble` | instância direta | Bolhas XY com tamanho variável |
-| `ChartSurface` | instância direta | Superfície 3D / wireframe |
-| `ChartCombo` | instância direta | Combinação de dois tipos de gráfico |
+Todos os tipos de gráfico podem ser criados facilmente por atalho de string usando o método [`NewChart`](https://github.com/saulogm/advpl-excel/wiki/method-NewChart) da classe `Xlsx`:
+
+| Atalho `NewChart` | Classe criada | Descrição |
+|------------------|---------------|-----------|
+| `"col"` | `ChartBar` | Colunas verticais |
+| `"bar"` | `ChartBar` | Barras horizontais |
+| `"line"` | `ChartLine` | Gráfico de linhas |
+| `"pie"` | `ChartPie` | Gráfico de pizza |
+| `"scatter"` | `ChartScatter` | Gráfico de dispersão XY |
+| `"area"` | `ChartArea` | Gráfico de área |
+| `"stock"` ou `"acoes"` | `ChartStock` | Gráfico de ações |
+| `"radar"` | `ChartRadar` | Gráfico de radar (aranha) |
+| `"doughnut"` ou `"rosca"` | `ChartDoughnut` | Gráfico de rosca |
+| `"bubble"` ou `"bolhas"` | `ChartBubble` | Gráfico de bolhas |
+| `"ofpie"` | `ChartOfPie` | Gráfico de pizza de pizza |
+| `"surface"` ou `"superficie"` | `ChartSurface` | Gráfico de superfície 3D |
+| `"combo"` | `ChartCombo` | Combinação de múltiplos gráficos |
 
 Todos os tipos suportam versão **3D** (exceto Dispersão, Bolhas, Radar, Rosca, Pizza de Pizza e Combinação), via método [`Set3D`](https://github.com/saulogm/advpl-excel/wiki/chart-Set3D).
 
@@ -36,7 +39,7 @@ Local oExcel := custom.excel.Xlsx():New(cNomeFile = "Relatorio", cTipo = "A")
 oExcel:ADDPlan(cNome = "Dados")
 // ... preencher células com dados ...
 
-// 2. Criar o gráfico via NewChart (atalho) ou instância direta
+// 2. Criar o gráfico via NewChart (atalho)
 Local oGraf := oExcel:NewChart("col")  // Colunas agrupadas
 
 // 3. Configurar título, legenda, séries e opções específicas
@@ -71,29 +74,26 @@ Todos os tipos de gráfico herdam estes métodos:
 
 ---
 
-## Criar gráficos avançados (instância direta)
+## Gráficos Avançados e Customização
 
-Para tipos não expostos pelo `NewChart`, use a instância direta da classe:
+Você ainda pode instanciar as classes diretamente se preferir ou se precisar de estruturas sem vínculo direto (como na criação de gráficos membros para combinação):
 
 ```advpl
-// Gráfico de dispersão (instância direta)
+// Instância direta de gráfico de dispersão
 Local oGraf := custom.excel.chart.ChartScatter():New(oExcel)
 oGraf:SetEstilo("marker")
 
-// Gráfico de rosca
-Local oRosca := custom.excel.chart.ChartDoughnut():New(oExcel)
-oRosca:SetFuro(60) // furo de 60%
-
-// Gráfico combinado (colunas + linha)
-Local oCombo := custom.excel.chart.ChartCombo():New(oExcel)
+// Membros de gráfico combinado (New(Nil) — criados soltos)
+Local oCombo := oExcel:NewChart("combo")
 Local oColunas := custom.excel.chart.ChartBar():New(Nil)
 Local oLinha   := custom.excel.chart.ChartLine():New(Nil)
+
 oCombo:AddChart(oColunas, .F.) // eixo principal
 oCombo:AddChart(oLinha, .T.)   // eixo secundário (direita)
 ```
 
 ---
 
-## Exemplo completo
+## Exemplos completos
 
-Veja o [Exemplo de Gráficos](https://github.com/saulogm/advpl-excel/wiki/Exemplo-graficos) com os 5 tipos principais em uma planilha.
+Veja o [Exemplo de Gráficos](https://github.com/saulogm/advpl-excel/wiki/Exemplo-graficos) com todos os tipos disponíveis em planilhas de teste.
