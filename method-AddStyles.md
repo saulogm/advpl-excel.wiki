@@ -1,5 +1,5 @@
 # AddStyles
-:AddStyles(numFmtId,fontId,fillId,borderId,xfId,aValores,aOutrosAtributos)<br>
+:AddStyles(numFmtId,fontId,fillId,nborderId,xfId,aValores,aOutrosAtributos)<br>
 Cria estilo para ser usado na célula.
 
 ***
@@ -34,7 +34,7 @@ Cria estilo para ser usado na célula.
 <td>&nbsp;</td>
 </tr>
 <tr>
-<td>borderId</td>
+<td>nborderId</td>
 <td>numérico</td>
 <td>Id da borda criado pelo metodo :Borda()</td>
 <td>&nbsp;</td>

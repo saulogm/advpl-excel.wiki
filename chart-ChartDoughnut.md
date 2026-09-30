@@ -6,7 +6,7 @@ Herda de `ChartPie`, portanto suporta todos os métodos de pizza (`SetRotulos`, 
 
 > **Não possui versão 3D.** Chamar `:Set3D()` gera `UserException`.
 
-Somente via instância direta:
+Via [NewChart](https://github.com/saulogm/advpl-excel/wiki/method-NewChart) ou instância direta:
 ```advpl
 Local oGraf := custom.excel.chart.ChartDoughnut():New(oExcel)
 ```
@@ -57,7 +57,7 @@ Herda de `ChartPie`.
 
 > **Não possui versão 3D.** Chamar `:Set3D()` gera `UserException`.
 
-Somente via instância direta:
+Via [NewChart](https://github.com/saulogm/advpl-excel/wiki/method-NewChart) ou instância direta:
 ```advpl
 Local oGraf := custom.excel.chart.ChartOfPie():New(oExcel)
 ```

@@ -1,5 +1,5 @@
 # AddFont
-:AddFont(nTamanho,cCorRGB,cNome,cfamily,cScheme,lNegrito,lItalico,lSublinhado,lTachado)<br>
+:AddFont(nTamanho,xCorRGB,cNome,cfamily,cScheme,lNegrito,lItalico,lSublinhado,lTachado)<br>
 Cria fonte para uso no estilo
 
 ***
@@ -20,9 +20,9 @@ Cria fonte para uso no estilo
 <td>Padrão 11</td>
 </tr>
 <tr>
-<td>cCorRGB</td>
-<td>caractere</td>
-<td>Cor da fonte em RGB</td>
+<td>xCorRGB</td>
+<td>caractere/numérico</td>
+<td>Cor da fonte em RGB/ARGB ou índice numérico da cor</td>
 <td>&nbsp;</td>
 <td>Ver Observação 1. Padrão FF000000</td>
 </tr>

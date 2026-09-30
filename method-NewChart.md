@@ -60,13 +60,11 @@ oGraf:Insert(1, 9, 16, 17)
 **Gráfico Combinado (Combo):**
 ```advpl
 Local oCombo := oExcel:NewChart("combo")
+Local oCol := custom.excel.chart.ChartBar():New(oExcel)	// Membros criados com New(oExcel)
+Local oLin := custom.excel.chart.ChartLine():New(oExcel)
 oCombo:SetTitulo("Vendas x Margem")
 
-// Criar membros usando New(Nil)
-Local oCol := custom.excel.chart.ChartBar():New(Nil)
 oCol:AddSerie("Vendas", "Dados!$B$2:$B$7", "Dados!$A$2:$A$7")
-
-Local oLin := custom.excel.chart.ChartLine():New(Nil)
 oLin:AddSerie("Margem", "Dados!$C$2:$C$7", "Dados!$A$2:$A$7")
 
 oCombo:AddChart(oCol)

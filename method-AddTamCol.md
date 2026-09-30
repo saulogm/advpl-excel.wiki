@@ -29,5 +29,5 @@ oExcel:Close()
 ```
 
 ### Obs
-Deve ser chamado após o [ADDPlan](https://github.com/saulogm/advpl-excel/wiki/method-ADDPlan) da planilha desejada.<br>
+Deve ser chamado após o [ADDPlan](https://github.com/saulogm/advpl-excel/wiki/method-AddPlan) da planilha desejada.<br>
 Veja também [ColHidden](https://github.com/saulogm/advpl-excel/wiki/method-ColHidden) para ocultar colunas e [SetRowH](https://github.com/saulogm/advpl-excel/wiki/method-SetRowH) para altura de linhas.

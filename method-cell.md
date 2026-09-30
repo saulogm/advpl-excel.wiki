@@ -1,5 +1,5 @@
 # Cell
-:Cell(nLinha,nColuna,xValor,cFormula,nStyle)<br>
+:Cell(nLinha,nColuna,xValor,cFormula,xStyle)<br>
 Preenche uma informação na célula
 
 ***
@@ -41,9 +41,9 @@ Preenche uma informação na célula
 <td>(O conteúdo ainda deve ser preenchido, com resultado da formula)</td>
 </tr>
 <tr>
-<td>nStyle</td>
-<td>numérico</td>
-<td>Id do estilo criado pela método :AddStyles </td>
+<td>xStyle</td>
+<td>numérico/objeto</td>
+<td>Id do estilo criado pelo método :AddStyles ou objeto criado pelo :NewStyle</td>
 <td>&nbsp;</td>
 <td>&nbsp;</td>
 </tr>
@@ -59,7 +59,7 @@ Local nPosBorda		:= oExcel:Borda(cTipo="ALL",cCor="FFFF0000",cModelo="thick")
 Local nPosStyle		:= oExcel:AddStyles(fontId=nPosFont,fillId=nPosCor,nborderId=nPosBorda,aValores={oAlinhamento})
 Local oDateTime
 oExcel:ADDPlan()
-oExcel:Cell(nLinha=1,nColuna=1,xValor="TESTE EXCEL",nStyle=nPosStyle)
+oExcel:Cell(nLinha=1,nColuna=1,xValor="TESTE EXCEL",xStyle=nPosStyle)
 oExcel:Cell(nLinha=1,nColuna=2,xValor=Date())
 oExcel:Cell(nLinha=1,nColuna=3,xValor=.T.)
 oExcel:Cell(nLinha=2,nColuna=1,xValor=1)

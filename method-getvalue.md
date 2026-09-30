@@ -61,7 +61,7 @@ oExcel	:= custom.excel.Xlsx():New(cFileOpen=cArquivo)
 ConOut(oExcel:Pos(1,1):GetValue())		//Retorna "TESTE EXCEL"
 ConOut(oExcel:GetValue(2,1))			//Retorna 10
 lAchou := .F.
-ConOut(oExcel:Pos(10,1):GetValeu(,,"",@lAchou))	//Retorna "" (conteúdo padrão pois a célula não existe)
+ConOut(oExcel:Pos(10,1):GetValue(,,"",@lAchou))	//Retorna "" (conteúdo padrão pois a célula não existe)
 ConOut(lAchou)					//Retorna .F. pois a célula não existe
 oExcel:Close()			//Fechar e limpar objeto
 

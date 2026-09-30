@@ -4,7 +4,7 @@
    * [New](https://github.com/saulogm/advpl-excel/wiki/method-new) - Construtor da classe
    * [Open](https://github.com/saulogm/advpl-excel/wiki/method-Open) - Abrir planilha (senha opcional)
    * [GetError](https://github.com/saulogm/advpl-excel/wiki/method-GetError) - Obter erro da última abertura
-   * [AddPlan](https://github.com/saulogm/advpl-excel/wiki/method-ADDPlan) - Adicionar planilha
+   * [AddPlan](https://github.com/saulogm/advpl-excel/wiki/method-AddPlan) - Adicionar planilha
    * [SetValue](https://github.com/saulogm/advpl-excel/wiki/method-setvalue) - Definir valor da célula
    * [GetValue](https://github.com/saulogm/advpl-excel/wiki/method-getvalue) - Obter valor da célula
    * [Save](https://github.com/saulogm/advpl-excel/wiki/method-Save) - Salvar planilha

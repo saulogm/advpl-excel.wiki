@@ -26,5 +26,5 @@ oExcel:Close()
 ```
 
 ### Obs
-Após o [ADDPlan](https://github.com/saulogm/advpl-excel/wiki/method-ADDPlan) a edição fica sempre posicionada na planilha recém-criada. Use o SetPlanAt para voltar a editar uma planilha anterior.<br>
+Após o [ADDPlan](https://github.com/saulogm/advpl-excel/wiki/method-AddPlan) a edição fica sempre posicionada na planilha recém-criada. Use o SetPlanAt para voltar a editar uma planilha anterior.<br>
 Veja também [GetPlanAt](https://github.com/saulogm/advpl-excel/wiki/method-GetPlanAt) e [LenPlanAt](https://github.com/saulogm/advpl-excel/wiki/method-LenPlanAt).

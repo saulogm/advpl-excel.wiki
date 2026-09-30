@@ -1,5 +1,5 @@
 # PosR
-:PosR(nLinha,nColuna)<br>
+:PosR(cRef)<br>
 Posiciona na linha e coluna pela referência para utilizar a célula posicionada
 
 ***

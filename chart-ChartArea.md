@@ -2,7 +2,7 @@
 Gráfico de área (preenchimento abaixo da linha), com variantes empilhada e 100% empilhada.  
 Elemento ECMA-376: `c:areaChart` (2D) / `c:area3DChart` (3D) — §21.2.2.5.
 
-Somente via instância direta:
+Via [NewChart](https://github.com/saulogm/advpl-excel/wiki/method-NewChart) ou instância direta:
 ```advpl
 Local oGraf := custom.excel.chart.ChartArea():New(oExcel)
 ```
@@ -69,7 +69,7 @@ Elemento ECMA-376: `c:stockChart` — §21.2.2.174.
 
 > **Não possui versão 3D.** Chamar `:Set3D()` gera `UserException`.
 
-Somente via instância direta:
+Via [NewChart](https://github.com/saulogm/advpl-excel/wiki/method-NewChart) ou instância direta:
 ```advpl
 Local oGraf := custom.excel.chart.ChartStock():New(oExcel)
 ```
@@ -100,7 +100,7 @@ Elemento ECMA-376: `c:radarChart` — §21.2.2.152.
 
 > **Não possui versão 3D.** Chamar `:Set3D()` gera `UserException`.
 
-Somente via instância direta:
+Via [NewChart](https://github.com/saulogm/advpl-excel/wiki/method-NewChart) ou instância direta:
 ```advpl
 Local oGraf := custom.excel.chart.ChartRadar():New(oExcel)
 ```

@@ -47,5 +47,5 @@ Auxilia em obter a referência da célula com base na linha e coluna numérica.
 oExcel:Ref(1,2)	//Retorno B1
 oExcel:Ref(3,3)	//Retorno C3
 oExcel:Ref(3,3,.T.,.T.)	//Retorno $C$3
-cFormula := "SUM("+oExcel:Ref(1,1)+":"+oExcel:Ref(1,3)+")"	//Retorno SUM(A1:A3)
+cFormula := "SUM("+oExcel:Ref(1,1)+":"+oExcel:Ref(1,3)+")"	//Retorno SUM(A1:C1)
 ```

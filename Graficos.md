@@ -67,8 +67,8 @@ Todos os tipos de gráfico herdam estes métodos:
 |--------|-----------|
 | [`AddSerie`](https://github.com/saulogm/advpl-excel/wiki/chart-AddSerie) | Adiciona uma série de dados |
 | [`SetTitulo`](https://github.com/saulogm/advpl-excel/wiki/chart-SetTitulo) | Define o título do gráfico |
-| [`SetLegenda`](https://github.com/saulogm/advpl-excel/wiki/chart-SetLegenda) | Exibição e posição da legenda |
-| [`SetGrade`](https://github.com/saulogm/advpl-excel/wiki/chart-SetGrade) | Linhas de grade do eixo de valores |
+| [`SetLegenda`](https://github.com/saulogm/advpl-excel/wiki/chart-SetTitulo#setlegenda-chart) | Exibição e posição da legenda |
+| [`SetGrade`](https://github.com/saulogm/advpl-excel/wiki/chart-SetTitulo#setgrade-chart) | Linhas de grade do eixo de valores |
 | [`Set3D`](https://github.com/saulogm/advpl-excel/wiki/chart-Set3D) | Ativa visualização 3D |
 | [`Insert`](https://github.com/saulogm/advpl-excel/wiki/chart-Insert) | Insere o gráfico ancorado em células |
 
@@ -83,10 +83,10 @@ Você ainda pode instanciar as classes diretamente se preferir ou se precisar de
 Local oGraf := custom.excel.chart.ChartScatter():New(oExcel)
 oGraf:SetEstilo("marker")
 
-// Membros de gráfico combinado (New(Nil) — criados soltos)
+// Membros de gráfico combinado (New(oExcel) - liberados no Destroy() do Excel)
 Local oCombo := oExcel:NewChart("combo")
-Local oColunas := custom.excel.chart.ChartBar():New(Nil)
-Local oLinha   := custom.excel.chart.ChartLine():New(Nil)
+Local oColunas := custom.excel.chart.ChartBar():New(oExcel)
+Local oLinha   := custom.excel.chart.ChartLine():New(oExcel)
 
 oCombo:AddChart(oColunas, .F.) // eixo principal
 oCombo:AddChart(oLinha, .T.)   // eixo secundário (direita)

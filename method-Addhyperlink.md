@@ -17,7 +17,7 @@ Objeto - self (permite encadeamento de métodos)
 ### Exemplo
 ```advpl
 Local oExcel     := custom.excel.Xlsx():New(cNomeFile="TstYExcel",cTipo="A")
-Local nPosFont5  := oExcel:AddFont(nTamanho=11,xCorRGB="FF0000FF",cNome="Calibri",cfamily="2",lTachado=.T.) //Azul sublinhado
+Local nPosFont5  := oExcel:AddFont(nTamanho=11,xCorRGB="FF0000FF",cNome="Calibri",cfamily="2",lSublinhado=.T.) //Azul sublinhado
 Local oStyleLink := oExcel:NewStyle():Setfont(nPosFont5)
 oExcel:ADDPlan()
 oExcel:ADDPlan(cNome="Teste",cCor="00AA00")
