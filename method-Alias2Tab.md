@@ -33,6 +33,7 @@ Local oPosMoeda  := oExcel:NewStyle():SetnumFmt(44)
 Local nPosCor3   := oExcel:CorPreenc("FF4F81BD")
 Local nPosFont3  := oExcel:AddFont(nTamanho=11,xCorRGB="FFFFFFFF",cNome="Calibri",cfamily="2")
 Local oPosCAB    := oExcel:NewStyle():SetFont(nPosFont3):Setfill(nPosCor3)
+Local oPosCAB2   := oExcel:NewStyle(oPosCAB):Setfill(oExcel:CorPreenc("FFC0504D"))
 Local oEstilo1   := oExcel:NewStyle():Setborder(oExcel:Borda("ALL"))
 
 oExcel:ADDPlan(cNome="SB1",cCor="E26B0A")
@@ -45,6 +46,7 @@ oExcel:NewFldTab(jCab=jCab,cCampo="B1_PRV1")
 jCab["B1_PRV1"]["style"]  := oPosMoeda //Campo com formato moeda
 oExcel:NewFldTab(jCab=jCab,cCampo="B1_GRUPO")
 jCab["B1_GRUPO"]["ordem"] := 1         //Alterar a ordem da coluna
+jCab["B1_GRUPO"]["stylecab"] := oPosCAB2 //Estilo do cabeçalho apenas deste campo
 
 //Criar subtotal por grupo
 oExcel:DefSubTotal(cChave="B1_GRUPO",lSubTotal=.T.,lTotalGeral=.T.,lAgrupar=.T.,nNivel=2)
@@ -59,5 +61,6 @@ oExcel:Close()
 ```
 
 ### Obs
-Para gerar no formato "Formatar como Tabela" do Excel, chame o `Alias2Tab` a partir do objeto retornado pelo [AddTabela](https://github.com/saulogm/advpl-excel/wiki/method-AddTabela).<br>
+Para gerar no formato "Formatar como Tabela" do Excel, chame o `Alias2Tab` a partir do objeto retornado pelo [AddTabela](https://github.com/saulogm/advpl-excel/wiki/method-AddTabela); as colunas ficam acessíveis pelo nome do campo em `Cell`/`AddTotal` (ex: `oTabela:AddTotal(xColuna="B1_PRV1",xValor=0,cFunction="SUM")`).<br>
+O estilo do cabeçalho pode ser definido por campo em `jCab[campo]["stylecab"]`; quando informado, substitui o `oStyle` naquele campo.<br>
 Veja também o [Exemplo Preenchimento com Query/Alias](https://github.com/saulogm/advpl-excel/wiki/Exemplo-query-alias), [NewFldTab](https://github.com/saulogm/advpl-excel/wiki/method-NewFldTab), [DefSubTotal](https://github.com/saulogm/advpl-excel/wiki/method-DefSubTotal) e [NewRuleLine](https://github.com/saulogm/advpl-excel/wiki/method-NewRuleLine).
