@@ -7,6 +7,8 @@ O fonte principal é o [src/custom.excel.tlpp](https://github.com/saulogm/advpl-
 
 Os **gráficos** são implementados no fonte [src/custom.excel.chart.tlpp](https://github.com/saulogm/advpl-excel/blob/master/src/custom.excel.chart.tlpp), com namespace `custom.excel.chart`.
 
+A gravação em **html** ([Save2Html](https://github.com/saulogm/advpl-excel/wiki/method-Save2Html)) fica no fonte [src/custom.excel.html.tlpp](https://github.com/saulogm/advpl-excel/blob/master/src/custom.excel.html.tlpp), classe `custom.excel.Html`.
+
 ```advpl
 Local oExcel := custom.excel.Xlsx():New()
 ```
@@ -23,5 +25,6 @@ A classe legada `YExcel` continua funcionando: o fonte [src/YEXCEL.prw](https://
 * [Exemplo Preenchimento com Query/Alias](https://github.com/saulogm/advpl-excel/wiki/Exemplo-query-alias)
 * [Exemplo Preenchimento em massa (bulk)](https://github.com/saulogm/advpl-excel/wiki/Exemplo-bulk)
 * [Exemplo Gráficos](https://github.com/saulogm/advpl-excel/wiki/Exemplo-graficos)
+* [Exemplo Excel e Html](https://github.com/saulogm/advpl-excel/wiki/Exemplo-html)
 
 A lista completa de métodos está na barra lateral.

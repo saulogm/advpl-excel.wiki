@@ -8,6 +8,7 @@
    * [SetValue](https://github.com/saulogm/advpl-excel/wiki/method-setvalue) - Definir valor da célula
    * [GetValue](https://github.com/saulogm/advpl-excel/wiki/method-getvalue) - Obter valor da célula
    * [Save](https://github.com/saulogm/advpl-excel/wiki/method-Save) - Salvar planilha
+   * [Save2Html](https://github.com/saulogm/advpl-excel/wiki/method-Save2Html) - Salvar em html
    * [SetPassword](https://github.com/saulogm/advpl-excel/wiki/method-SetPassword) - Proteger com senha de abertura
    * [OpenApp / Close](https://github.com/saulogm/advpl-excel/wiki/method-OpenApp) - Abrir no Excel / Fechar objeto
    * [SetsheetProtection](https://github.com/saulogm/advpl-excel/wiki/method‐setsheetprotection) - Proteger planilha contra edição
@@ -76,6 +77,10 @@
      * [ChartDoughnut / ChartOfPie](https://github.com/saulogm/advpl-excel/wiki/chart-ChartDoughnut) - Rosca e Pizza de Pizza
      * [ChartBubble / ChartSurface](https://github.com/saulogm/advpl-excel/wiki/chart-ChartBubble) - Bolhas e Superfície
      * [ChartCombo](https://github.com/saulogm/advpl-excel/wiki/chart-ChartCombo) - Combinação de gráficos
+ * Html
+   * [Exemplo Excel e Html](https://github.com/saulogm/advpl-excel/wiki/Exemplo-html)
+   * [Save2Html](https://github.com/saulogm/advpl-excel/wiki/method-Save2Html) - Gravar os dados em html
+   * [NewHtml](https://github.com/saulogm/advpl-excel/wiki/method-NewHtml) - Configuração: inputs, blocos de código, CSS/JS, formulário
  * Tabela formatada
    * [AddTabela](https://github.com/saulogm/advpl-excel/wiki/method-AddTabela)
  * Preenchimento em massa (bulk)
