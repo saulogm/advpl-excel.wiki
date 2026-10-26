@@ -10,6 +10,8 @@ Define a altura de uma linha ou intervalo de linhas. Se linha inicial/final não
 | nLinha | numérico | Linha inicial a ser alterada | | Se omitido, aplica às próximas linhas criadas |
 | nLinha2 | numérico | Linha final a ser alterada | | |
 
+> No modo arquivo (`cTipo="A"`, gravação sequencial), chame `SetRowH` com linha informada **antes** de gravar as linhas do intervalo; informar uma linha já gravada gera erro. Linhas do intervalo que não receberem células são gravadas vazias, com a altura definida.
+
 ### Retorno
 Nulo
 
@@ -18,9 +20,9 @@ Nulo
 Local oExcel := custom.excel.Xlsx():New(cNomeFile="TstYExcel",cTipo="A")
 oExcel:ADDPlan()
 oExcel:SetdefaultRowHeight(12.75)  //Altura padrão das linhas não informadas
-oExcel:Pos(3,1):SetValue("Texto grande para quebra em linhas")
 oExcel:SetRowH(nHeight=30.75,nLinha=3)   //Define a altura da linha 3
 oExcel:SetRowH(nHeight=20,nLinha=13,nLinha2=18)  //Define a altura das linhas 13 a 18
+oExcel:Pos(3,1):SetValue("Texto grande para quebra em linhas")
 oExcel:Save(GetTempPath())
 oExcel:OpenApp()
 oExcel:Close()
