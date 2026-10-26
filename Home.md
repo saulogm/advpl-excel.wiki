@@ -25,6 +25,7 @@ A classe legada `YExcel` continua funcionando: o fonte [src/YEXCEL.prw](https://
 * [Exemplo Preenchimento com Query/Alias](https://github.com/saulogm/advpl-excel/wiki/Exemplo-query-alias)
 * [Exemplo Preenchimento em massa (bulk)](https://github.com/saulogm/advpl-excel/wiki/Exemplo-bulk)
 * [Exemplo Gráficos](https://github.com/saulogm/advpl-excel/wiki/Exemplo-graficos)
+* [Exemplo Dashboard (tema escuro)](https://github.com/saulogm/advpl-excel/wiki/Exemplo-dashboard)
 * [Exemplo Excel e Html](https://github.com/saulogm/advpl-excel/wiki/Exemplo-html)
 
 A lista completa de métodos está na barra lateral.

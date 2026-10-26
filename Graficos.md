@@ -70,6 +70,7 @@ Todos os tipos de gráfico herdam estes métodos:
 | [`SetLegenda`](https://github.com/saulogm/advpl-excel/wiki/chart-SetTitulo#setlegenda-chart) | Exibição e posição da legenda |
 | [`SetGrade`](https://github.com/saulogm/advpl-excel/wiki/chart-SetTitulo#setgrade-chart) | Linhas de grade do eixo de valores |
 | [`Set3D`](https://github.com/saulogm/advpl-excel/wiki/chart-Set3D) | Ativa visualização 3D |
+| [`SetCores`](https://github.com/saulogm/advpl-excel/wiki/chart-SetCores) | Cores de fundo, texto e grade (tema escuro) |
 | [`Insert`](https://github.com/saulogm/advpl-excel/wiki/chart-Insert) | Insere o gráfico ancorado em células |
 
 ---
