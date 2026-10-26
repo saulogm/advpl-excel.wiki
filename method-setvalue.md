@@ -21,10 +21,10 @@ Alteração de valores da célula posicionada
 </tr>
 <tr>
 <td>cFormula</td>
-<td>Caractere</td>
-<td>formula do excel no padrão inglês e separador trocar ponto e virgula ";" por virgula ","</td>
+<td>Caractere/Objeto</td>
+<td>Fórmula do Excel em inglês, com "," como separador e sem o "=" inicial.<br>Ou o objeto do método <a href="https://github.com/saulogm/advpl-excel/wiki/method-Formula">Formula</a>, para escrever em português e/ou L1C1 (convertido para a célula posicionada)</td>
 <td></td>
-<td>(O conteúdo ainda deve ser preenchido, com resultado da formula)</td>
+<td>Sem xValor, o valor da fórmula é calculado pela classe ao salvar</td>
 </tr>
 </table>
 
@@ -46,6 +46,7 @@ oExcel:Pos(1,3):SetValue(.T.)					//Lógico
 oExcel:Pos(2,1):SetValue(10):SetStyle(oPosMoeda)		//Número
 oExcel:Pos(3,1):SetValue(20):SetStyle(oPosMoeda)
 oExcel:Pos(4,1):SetValue(xValor=30,cFormula="SUM(A2:A3)"):SetStyle(oPosMoeda)	//Fórmula
+oExcel:Pos(4,2):SetValue(,oExcel:Formula('SOMA(L2C1:L3C1)'))		//Fórmula em português e L1C1 (SUM($A$2:$A$3))
 oExcel:SetStyle(xStyle=oPosMoeda,nLinha=2,nColuna=1,nLinha2=4,nColuna2=1)	//Altera estilos da linha 2 coluna 1 até linha 4 coluna 1
 
 oExcel:Pos(5,1):SetDateTime(dDate=date(),cTime=time())				//DataTime
@@ -58,4 +59,5 @@ oExcel:Close()   //Fechar e limpar objeto
 ![image](https://user-images.githubusercontent.com/5121888/111917467-eea0b300-8a5e-11eb-95d5-cf14a14f65d3.png)
 
 ### Obs
+* Para escrever a fórmula em português ou com referência L1C1, veja o método [Formula](https://github.com/saulogm/advpl-excel/wiki/method-Formula).
 * https://www.guiadoexcel.com.br/traducao-das-formulas-excel-ingles-portugues/

@@ -49,3 +49,6 @@ oExcel:Ref(3,3)	//Retorno C3
 oExcel:Ref(3,3,.T.,.T.)	//Retorno $C$3
 cFormula := "SUM("+oExcel:Ref(1,1)+":"+oExcel:Ref(1,3)+")"	//Retorno SUM(A1:C1)
 ```
+
+### Obs
+* Para gravar a mesma fórmula em várias linhas sem montar a referência a cada célula, use o método [Formula](https://github.com/saulogm/advpl-excel/wiki/method-Formula) com referência L1C1: `oExcel:Formula('SOMA(LC1:LC3)')` grava `SUM($A1:$C1)` na linha 1, `SUM($A2:$C2)` na linha 2...

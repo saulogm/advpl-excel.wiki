@@ -35,10 +35,10 @@ Preenche uma informação na célula
 </tr>
 <tr>
 <td>cFormula</td>
-<td>caractere</td>
-<td>formula do excel no padrão inglês e separador trocar ponto e virgula ";" por virgula ","</td>
+<td>caractere/objeto</td>
+<td>Fórmula do Excel em inglês, com "," como separador e sem o "=" inicial.<br>Ou o objeto do método <a href="https://github.com/saulogm/advpl-excel/wiki/method-Formula">Formula</a> (português e/ou L1C1)</td>
 <td>&nbsp;</td>
-<td>(O conteúdo ainda deve ser preenchido, com resultado da formula)</td>
+<td>Sem xValor, o valor da fórmula é calculado pela classe ao salvar</td>
 </tr>
 <tr>
 <td>xStyle</td>
