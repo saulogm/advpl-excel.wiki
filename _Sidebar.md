@@ -10,6 +10,8 @@
    * [Formula](https://github.com/saulogm/advpl-excel/wiki/method-Formula) - Fórmula em português e L1C1
    * [Save](https://github.com/saulogm/advpl-excel/wiki/method-Save) - Salvar planilha
    * [Save2Html](https://github.com/saulogm/advpl-excel/wiki/method-Save2Html) - Salvar em html
+   * [Save2Json](https://github.com/saulogm/advpl-excel/wiki/method-Save2Json) - Salvar em json
+   * [Save2Csv](https://github.com/saulogm/advpl-excel/wiki/method-Save2Csv) - Salvar em csv
    * [SetPassword](https://github.com/saulogm/advpl-excel/wiki/method-SetPassword) - Proteger com senha de abertura
    * [OpenApp / Close](https://github.com/saulogm/advpl-excel/wiki/method-OpenApp) - Abrir no Excel / Fechar objeto
    * [SetsheetProtection](https://github.com/saulogm/advpl-excel/wiki/method‐setsheetprotection) - Proteger planilha contra edição
@@ -84,6 +86,11 @@
    * [Exemplo Excel e Html](https://github.com/saulogm/advpl-excel/wiki/Exemplo-html)
    * [Save2Html](https://github.com/saulogm/advpl-excel/wiki/method-Save2Html) - Gravar os dados em html
    * [NewHtml](https://github.com/saulogm/advpl-excel/wiki/method-NewHtml) - Configuração: inputs, blocos de código, CSS/JS, formulário
+ * Json e csv
+   * [Exemplo json e csv](https://github.com/saulogm/advpl-excel/wiki/Exemplo-json-csv)
+   * [Save2Json](https://github.com/saulogm/advpl-excel/wiki/method-Save2Json) - Gravar os dados em json
+   * [Save2Csv](https://github.com/saulogm/advpl-excel/wiki/method-Save2Csv) - Gravar os dados em csv
+   * [NewDados](https://github.com/saulogm/advpl-excel/wiki/method-NewDados) - Configuração: planilhas, cabeçalho, separador, encoding, formatado/bruto
  * Tabela formatada
    * [AddTabela](https://github.com/saulogm/advpl-excel/wiki/method-AddTabela)
  * Preenchimento em massa (bulk)

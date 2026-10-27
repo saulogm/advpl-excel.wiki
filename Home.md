@@ -9,6 +9,8 @@ Os **gráficos** são implementados no fonte [src/custom.excel.chart.tlpp](https
 
 A gravação em **html** ([Save2Html](https://github.com/saulogm/advpl-excel/wiki/method-Save2Html)) fica no fonte [src/custom.excel.html.tlpp](https://github.com/saulogm/advpl-excel/blob/master/src/custom.excel.html.tlpp), classe `custom.excel.Html`.
 
+A gravação dos dados em **json** e **csv** ([Save2Json](https://github.com/saulogm/advpl-excel/wiki/method-Save2Json) e [Save2Csv](https://github.com/saulogm/advpl-excel/wiki/method-Save2Csv)) fica no fonte [src/custom.excel.dados.tlpp](https://github.com/saulogm/advpl-excel/blob/master/src/custom.excel.dados.tlpp), classe `custom.excel.Dados`.
+
 ```advpl
 Local oExcel := custom.excel.Xlsx():New()
 ```
@@ -27,5 +29,6 @@ A classe legada `YExcel` continua funcionando: o fonte [src/YEXCEL.prw](https://
 * [Exemplo Gráficos](https://github.com/saulogm/advpl-excel/wiki/Exemplo-graficos)
 * [Exemplo Dashboard (tema escuro)](https://github.com/saulogm/advpl-excel/wiki/Exemplo-dashboard)
 * [Exemplo Excel e Html](https://github.com/saulogm/advpl-excel/wiki/Exemplo-html)
+* [Exemplo json e csv](https://github.com/saulogm/advpl-excel/wiki/Exemplo-json-csv)
 
 A lista completa de métodos está na barra lateral.
