@@ -24,3 +24,6 @@ oExcel:Close()             //Fecha e limpa o objeto
 ### Obs
 Após o Save, chame [OpenApp](https://github.com/saulogm/advpl-excel/wiki/method-OpenApp) para abrir o arquivo e sempre finalize com Close para limpar os temporários.<br>
 O método [Gravar](https://github.com/saulogm/advpl-excel/wiki/method-Gravar) (versão 1) equivale a Save + OpenApp + Close em uma única chamada.
+
+### Limitação
+A compactação do xlsx usa a função nativa `FZip`. Em servidor **Windows**, o `FZip` grava os caminhos internos do zip com `\` e o LibreOffice/OpenOffice não abre o arquivo gerado (o Excel abre). Em servidor Linux não há essa limitação. A chave `[GENERAL] LOCAL7ZIP` (7-Zip) não é mais usada.
